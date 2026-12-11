@@ -1,0 +1,2 @@
+import{_ as a}from"./PageHeaderBase.vue_vue_type_script_setup_true_lang-DaDeooI6.js";import{a$ as s,aE as t,aA as r,aB as o,aF as c,b0 as n}from"./index-DYI_KIDr.js";const _={class:"flex items-center justify-between"},p=s({__name:"PageHeader",setup(f){return(e,i)=>(t(),r(a,{class:"z-10 flex min-h-12 flex-col justify-center border-b bg-surface-base px-3 sm:px-5"},{default:o(()=>[c("div",_,[n(e.$slots,"default")])]),_:3}))}});export{p as _};
+//# sourceMappingURL=PageHeader.vue_vue_type_script_setup_true_lang-jcm4jOop.js.map
