@@ -209,7 +209,14 @@ const menuOptions = computed(() => [
 				{
 					group: 'replace',
 					hideLabel: true,
-					options: [{ label: __('Replace image'), icon: 'lucide-refresh-cw', submenu: replaceOptions.value }], //// Neoffice — i18n, see menuOptions
+					options: [
+						{
+							//// Neoffice — i18n, see menuOptions
+							label: __('Replace image'),
+							icon: 'lucide-refresh-cw',
+							submenu: replaceOptions.value,
+						},
+					],
 				},
 			]
 		: []),

@@ -43,6 +43,7 @@ from wiki.frappe_wiki.doctype.wiki_revision.wiki_revision import (
 	get_revision_item_map,
 )
 from wiki.telemetry import capture, error_kind
+from wiki.wiki.doctype.wiki_space.wiki_space import space_name_from_route
 
 GITHUB_API = "https://api.github.com"
 MARKDOWN_EXTENSIONS = (".md", ".mdx")
@@ -270,6 +271,31 @@ def _import_repo_image(
 	):
 		return convert_file_to_webp(file_doc) or file_doc.file_url
 	return file_doc.file_url
+
+
+def _delete_unused_images(space: frappe.Document) -> None:
+	"""Delete the space's imported repo images that no page in the space links to any more."""
+	root_lft, root_rgt = frappe.db.get_value("Wiki Document", space.root_group, ["lft", "rgt"])
+	contents = frappe.get_all(
+		"Wiki Document",
+		filters=[["lft", ">=", root_lft], ["rgt", "<=", root_rgt]],
+		pluck="content",
+		limit=0,
+	)
+	used = "\n".join(content or "" for content in contents)
+	images = frappe.get_all(
+		"File",
+		filters={
+			"attached_to_doctype": "Wiki Space",
+			"attached_to_name": space.name,
+			"file_name": ["like", "gitimg-%"],
+		},
+		fields=["name", "file_url"],
+		limit=0,
+	)
+	for image in images:
+		if image.file_url not in used:
+			frappe.delete_doc("File", image.name, ignore_permissions=True)
 
 
 def _rewrite_image_links(
@@ -1137,6 +1163,7 @@ def sync_space(
 				repo, tree, space.docs_subdir, token, space=space
 			)
 		counts = _sync_to_live(space, nodes, root_content, _root_landing, head_sha)
+		_delete_unused_images(space)
 		_record_success(space_name, head_sha)
 		_finalize_sync_log(log_name, "Success", commit_sha=head_sha, counts=counts)
 	except Exception as exception:
@@ -1179,7 +1206,7 @@ def get_local_preview_space(route: str, space_name: str | None = None) -> frappe
 	return frappe.get_doc(
 		{
 			"doctype": "Wiki Space",
-			"space_name": space_name or route.replace("-", " ").replace("/", " ").title(),
+			"space_name": space_name or space_name_from_route(route),
 			"route": route,
 			"git_synced": 1,
 			"is_published": 1,
@@ -1196,7 +1223,7 @@ def _publish_sync_status(space_name: str, status: str, after_commit: bool = True
 	# Intentionally site-wide (no room): any user viewing the space — and
 	# webhook-triggered syncs that carry no client/user context — must receive it.
 	# The payload is non-sensitive (just the space name + status).
-	# nosemgrep: frappe-semgrep-rules.rules.frappe-realtime-pick-room
+	# nosemgrep: frappe-realtime-pick-room
 	frappe.publish_realtime(
 		"wiki_git_sync_update",
 		{"space": space_name, "status": status},

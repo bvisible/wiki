@@ -11,6 +11,17 @@
     <!-- //// Neoffice — brand. Upstream ships "Frappe Wiki"; this title is what a
          client reads in their browser tab. -->
     <title>Wiki Neoffice</title>
+    <script>
+      window.translationsLoaded = fetch(
+        '/api/method/wiki.api.get_translations?v={{ boot.translations_version }}&lang={{ boot.lang }}',
+        { credentials: 'same-origin' },
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          window.translatedMessages = data.message || {};
+        })
+        .catch(() => {});
+    </script>
   </head>
   <body class="bg-surface-base">
     <div id="app"></div>

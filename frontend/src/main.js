@@ -11,9 +11,7 @@ import { useUserStore } from './stores/user';
 
 //// Neoffice — trackPageviews import removed: see the telemetry block below.
 
-//// Neoffice — translationsReady added to this import; it is what the mount
-//// below waits on.
-import translationPlugin, { translationsReady } from './translation';
+import translationPlugin from './translation';
 
 //// Neoffice — added: the locale data the editor's dates are printed with, and the call that picks it
 //// (maintenance#1383). See lib/uiLocale.js.
@@ -78,10 +76,4 @@ for (const key in globalComponents) {
 	app.component(key, globalComponents[key]);
 }
 
-//// Neoffice — mount AFTER the translations land. __() is not reactive: any
-//// component rendered before the fetch resolves keeps its English labels for
-//// the life of the page, which is why a fully translated fr.po still showed an
-//// English UI. One round-trip, and the app is actually in French.
-translationsReady().then(() => {
-	app.mount('#app');
-});
+window.translationsLoaded.then(() => app.mount('#app'));

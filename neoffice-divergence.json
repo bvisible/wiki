@@ -1,9 +1,11 @@
 {
   "_comment": "Inventory of this fork's divergence from frappe/wiki. Regenerate with: python3 scripts/neoffice-divergence.py --update. A dropped entry is a Neoffice change that an upstream merge ate.",
-  "marked_blocks": 306,
+  "marked_blocks": 309,
   "files": {
     ".github/workflows/build-frontend.yml": [
-      "wiki-app.html, not wiki.html: wiki v3 renamed the"
+      "by hand too: a build that failed for a reason unrelated to its source",
+      "wiki-app.html, not wiki.html: wiki v3 renamed the",
+      "rebase and retry. A plain push loses the build whenever another commit"
     ],
     ".github/workflows/fork-markers.yml": [
       "` markers: a hunk that changes"
@@ -39,7 +41,8 @@
       "title \"Wiki\", not \"Frappe Wiki\" (brand; our Sidebar.vue did the same until 3.3.0 replaced it; the cockpit is what editors see, this is its fallback) -->"
     ],
     "frontend/src/components/NeoCockpitBridge.vue": [
-      "added file (no upstream equivalent). Mounts the shared"
+      "added file (no upstream equivalent). Mounts the shared",
+      "the cockpit is served by neoffice_theme, not by our Frappe fork: on a stock Frappe 16 the fork's copy"
     ],
     "frontend/src/components/NeoCockpitWikiSidebar.vue": [
       "added file (no upstream equivalent). Wiki flavour of the"
@@ -128,12 +131,10 @@
       "telemetryPlugin import removed: see the telemetry block below.",
       "useSessionStore no longer imported: it only gated the telemetry (see below).",
       "trackPageviews import removed: see the telemetry block below.",
-      "translationsReady added to this import; it is what the mount",
       "added: the locale data the editor's dates are printed with, and the call that picks it",
       "dayjs added: frappe-ui's own instance, the one its dates and charts print through.",
       "added: before the first render, since a date keeps the locale it was made in.",
-      "upstream's telemetry is not started (v3.3.0 starts it for every signed-in author).",
-      "mount AFTER the translations land. __() is not reactive: any"
+      "upstream's telemetry is not started (v3.3.0 starts it for every signed-in author)."
     ],
     "frontend/src/pages/AllSpaces.vue": [
       "the singular through a context of its own: the bare `page` is the delete dialog's"
@@ -171,10 +172,6 @@
       "rewritten. Upstream gated the app shell on holding an",
       "was Boolean(is_logged_in). Change requests need an authoring",
       "exported: components branch on the authoring role, not on"
-    ],
-    "frontend/src/translation.js": [
-      "added. translate() reads window.translatedMessages at render",
-      "returns the resource (upstream discarded it) so"
     ],
     "scripts/neoffice-divergence.py": [
       "added file (no upstream equivalent).",
@@ -243,6 +240,9 @@
       "orphan hits (no wiki_space) used to pass unconditionally",
       "and the page's own state, not just its space's. Editors keep"
     ],
+    "wiki/frappe_wiki/doctype/wiki_document/test_neoffice_manual_search.py": [
+      "added file (no upstream equivalent): the manual's search keeps the subject of a question."
+    ],
     "wiki/frappe_wiki/doctype/wiki_document/test_wiki_document.py": [
       "this fork makes a space public through one honest checkbox,",
       "public_read: see the note above.",
@@ -250,10 +250,8 @@
       "restore the master switch, see setUpClass.",
       "added test (no upstream equivalent). Upstream offers the Edit",
       "our process_navbar_items drops a row without a URL instead of",
-      "same as test_empty_url_has_no_icon: the row is dropped."
-    ],
-    "wiki/frappe_wiki/doctype/wiki_document/test_wiki_sqlite_search.py": [
-      "added file (no upstream equivalent): the manual's search keeps the subject of a question."
+      "same as test_empty_url_has_no_icon: the row is dropped.",
+      "a group read while its only page was a draft kept an empty"
     ],
     "wiki/frappe_wiki/doctype/wiki_document/wiki_document.py": [
       "added: the field suffix of the staff's tree in WIKI_TREE_CACHE_KEY,",
@@ -278,12 +276,15 @@
       "the landing page comes from the reader's tree (upstream: the",
       "include_private added and passed on to get_public_wiki_tree (#2234).",
       "was get_public_wiki_tree(root_group): the reader's tree (#2234).",
+      "every group of these spaces, not only their root (upstream:",
+      "groups (above) in place of root_groups.",
       "the staff's tree is a second field of the same hash",
       "pdf_generator added (upstream lets Frappe pick, which"
     ],
     "wiki/frappe_wiki/doctype/wiki_document/wiki_sqlite_search.py": [
       "unicodedata: accents are folded to compare a title with what was typed (see the ranking block below).",
       "the two title boosts are reused by our own _get_title_boost (see the ranking block below).",
+      "upstream's own import (rebuild_index below), listed with our two boosts.",
       "the manual's ranking, four measured defects (2026-10-04, « note de crédit » found",
       "the words of a question say nothing either (2026-10-05): « comment rapprocher la banque ? »",
       "the removal is conditional (upstream: `if INDEX_DOC_APPENDS:` alone)."

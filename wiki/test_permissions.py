@@ -102,7 +102,7 @@ class TestWikiSpacePermissions(IntegrationTestCase):
 		# //// restricted space who holds no authoring role.
 		cls.portal = _ensure_user("wsac_portal@example.com", [])
 		cls.bare_writer = _ensure_user("wsac_bare_writer@example.com", [WRITER_ROLE])
-		frappe.db.commit()  # nosemgrep: frappe-semgrep-rules.rules.frappe-manual-commit
+		frappe.db.commit()  # nosemgrep: frappe-manual-commit
 
 	def setUp(self):
 		self._docs = []
@@ -449,7 +449,7 @@ class TestSpaceRolesAPI(IntegrationTestCase):
 		_ensure_role(WRITER_ROLE)
 		cls.reader = _ensure_user("wsac_reader@example.com", ["Wiki User", READER_ROLE])
 		cls.manager = _ensure_user("wsac_manager@example.com", ["Wiki Manager"])
-		frappe.db.commit()  # nosemgrep: frappe-semgrep-rules.rules.frappe-manual-commit
+		frappe.db.commit()  # nosemgrep: frappe-manual-commit
 
 	def setUp(self):
 		self._docs = []
@@ -634,7 +634,7 @@ class TestRevisionDataAccess(IntegrationTestCase):
 		cls.reader = _ensure_user("wsac_reader@example.com", ["Wiki User", READER_ROLE])
 		cls.outsider = _ensure_user("wsac_outsider@example.com", ["Wiki User", OTHER_ROLE])
 		cls.approver = _ensure_user("wsac_approver@example.com", ["Wiki User", "Wiki Approver"])
-		frappe.db.commit()  # nosemgrep: frappe-semgrep-rules.rules.frappe-manual-commit
+		frappe.db.commit()  # nosemgrep: frappe-manual-commit
 
 	def setUp(self):
 		from wiki.frappe_wiki.doctype.wiki_change_request.wiki_change_request import (

@@ -5597,3 +5597,277 @@ msgstr "Redimensionner l'image"
 #, python-brace-format
 msgid "Upload failed: {0}"
 msgstr "Échec de l'envoi : {0}"
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:357
+msgid "A page cannot be moved under itself or one of its children."
+msgstr "Une page ne peut pas être déplacée sous elle-même ni sous l'une de ses pages enfants."
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:350
+msgid "A parent is required. Use root_group from get_cr_tree for a top-level page."
+msgstr "Un parent est requis. Utilisez root_group de get_cr_tree pour une page de premier niveau."
+
+#: frontend/src/components/HistoryPanel.vue:196
+msgid "added"
+msgstr "ajouté"
+
+#. Description of the 'Page Title Suffix' (Data) field in DocType 'Wiki Space'
+#: wiki/wiki/doctype/wiki_space/wiki_space.json:72
+msgid "Added to the browser title of pages that have no meta title. \"ERPNext Documentation\" turns \"Workflow\" into \"Workflow | ERPNext Documentation\". Leave empty to use the space name."
+msgstr "Ajouté au titre du navigateur des pages qui n'ont pas de titre meta. « ERPNext Documentation » transforme « Workflow » en « Workflow | ERPNext Documentation ». Laissez vide pour utiliser le nom de l'espace."
+
+#: frontend/src/components/SpaceSettings/GeneralPanel.vue:21
+msgid "Added to the browser title of pages with no meta title, e.g. Workflow | ERPNext Documentation. Defaults to the space name."
+msgstr "Ajouté au titre du navigateur des pages sans titre meta, p. ex. Workflow | ERPNext Documentation. Par défaut, le nom de l'espace."
+
+#: frontend/src/components/PageDiff.vue:76
+msgid "After"
+msgstr "Après"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:194
+msgid "Align"
+msgstr "Alignement"
+
+#. Label of a JSON field in DocType 'Wiki Change Request'
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.json:144
+msgid "Applied Operation IDs"
+msgstr "Identifiants des opérations appliquées"
+
+#: frontend/src/composables/useApps.js:32
+msgid "Apps"
+msgstr "Applications"
+
+#: frontend/src/pages/ContributionReview.vue:708
+msgid "Author"
+msgstr "Auteur"
+
+#: frontend/src/components/PageDiff.vue:75
+msgid "Before"
+msgstr "Avant"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:82
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:185
+msgid "Caption"
+msgstr "Légende"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:197
+msgid "Center"
+msgstr "Centrer"
+
+#: frontend/src/components/tiptap-extensions/upload-error.js:15
+msgid "Check your connection and try again."
+msgstr "Vérifiez votre connexion et réessayez."
+
+#: wiki/wiki/print_format/standard_wiki_space/standard_wiki_space.html:42
+msgid "Contents"
+msgstr "Sommaire"
+
+#: wiki/api/space_pdf.py:175
+msgid "Could not build the PDF for this space. Try again later."
+msgstr "Impossible de générer le PDF de cet espace. Réessayez plus tard."
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:1121
+msgid "create_node operation requires doc_key or temp_key"
+msgstr "L'opération create_node exige doc_key ou temp_key"
+
+#: frontend/src/components/HistoryPanel.vue:197
+msgid "deleted"
+msgstr "supprimé"
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:1091
+msgid "doc_key must be 12 to 32 letters and digits"
+msgstr "doc_key doit contenir de 12 à 32 lettres et chiffres"
+
+#: wiki/templates/wiki/document.html:78
+msgid "Download every page as one PDF"
+msgstr "Télécharger toutes les pages en un seul PDF"
+
+#: wiki/templates/wiki/macros/buttons.html:47
+msgid "Download failed. Try again."
+msgstr "Échec du téléchargement. Réessayez."
+
+#: wiki/templates/wiki/document.html:78
+msgid "Download space"
+msgstr "Télécharger l'espace"
+
+#: frontend/src/components/HistoryPanel.vue:192
+msgid "Earlier"
+msgstr "Plus tôt"
+
+#: frontend/src/components/WikiDocumentPanel.vue:61
+#: frontend/src/pages/ContributionReview.vue:11
+#: frontend/src/pages/ContributionReview.vue:12
+msgid "Edit"
+msgstr "Modifier"
+
+#: frontend/src/pages/ContributionReview.vue:115
+msgid "Edit change request"
+msgstr "Modifier la demande de modification"
+
+#: frontend/src/components/HistoryPanel.vue:200
+msgid "edited"
+msgstr "modifié"
+
+#: frontend/src/components/tiptap-extensions/LinkPopup.vue:149
+msgid "Enter a valid web address, email, or phone number with a + prefix."
+msgstr "Saisissez une adresse web, un e-mail ou un numéro de téléphone valide avec un préfixe +."
+
+#: frontend/src/pages/ContributionReview.vue:128
+msgid "Every conflict has a choice. Resolve & Merge applies them."
+msgstr "Chaque conflit a un choix. Résoudre et fusionner les applique."
+
+#: wiki/wiki/print_format/standard_wiki_space/standard_wiki_space.html:35
+msgid "Exported On"
+msgstr "Exporté le"
+
+#: frontend/src/components/SpaceSettings/GeneralPanel.vue:340
+msgid "Failed to save the title suffix"
+msgstr "Échec de l'enregistrement du suffixe du titre"
+
+#: frontend/src/pages/ContributionReview.vue:198
+#: frontend/src/pages/ContributionReview.vue:739
+msgid "Keep main"
+msgstr "Conserver main"
+
+#: frontend/src/pages/ContributionReview.vue:198
+#: frontend/src/pages/ContributionReview.vue:740
+msgid "Keep this change request"
+msgstr "Conserver cette demande de modification"
+
+#: frontend/src/pages/ContributionReview.vue:217
+msgid "Main"
+msgstr "Principale"
+
+#: frontend/src/pages/ContributionReview.vue:105
+msgid "Make the requested changes, then submit for review again."
+msgstr "Apportez les modifications demandées, puis soumettez de nouveau pour révision."
+
+#: frontend/src/components/HistoryPanel.vue:199
+msgid "moved"
+msgstr "déplacé"
+
+#: frontend/src/components/WikiDocumentList.vue:318
+#, python-brace-format
+msgid "New group in {0}"
+msgstr "Nouveau groupe dans {0}"
+
+#: frontend/src/components/WikiDocumentList.vue:319
+#, python-brace-format
+msgid "New link in {0}"
+msgstr "Nouveau lien dans {0}"
+
+#: frontend/src/components/WikiDocumentList.vue:317
+#, python-brace-format
+msgid "New page in {0}"
+msgstr "Nouvelle page dans {0}"
+
+#: frontend/src/pages/ContributionReview.vue:258
+msgid "No changes went live"
+msgstr "Aucune modification n'a été publiée"
+
+#: frontend/src/components/WikiDocumentList.vue:44
+msgid "No pages are published yet"
+msgstr "Aucune page n'est encore publiée"
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:1329
+#, python-brace-format
+msgid "op_id must be a string of at most {0} characters"
+msgstr "op_id doit être une chaîne d'au plus {0} caractères"
+
+#. Label of a Data field in DocType 'Wiki Space'
+#: frontend/src/components/SpaceSettings/GeneralPanel.vue:19
+#: wiki/wiki/doctype/wiki_space/wiki_space.json:75
+msgid "Page Title Suffix"
+msgstr "Suffixe du titre de page"
+
+#: wiki/templates/wiki/print/macros.html:33
+#, python-brace-format
+msgid "Page {0} of {1}"
+msgstr "Page {0} sur {1}"
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:352
+#, python-brace-format
+msgid "Parent {0} does not exist in this change request."
+msgstr "Le parent {0} n'existe pas dans cette demande de modification."
+
+#: frontend/src/components/HistoryPanel.vue:201
+msgid "published"
+msgstr "publié"
+
+#: frontend/src/pages/ContributionReview.vue:126
+msgid "Ready to merge"
+msgstr "Prêt à fusionner"
+
+#: frontend/src/components/WikiTree.vue:354
+#, python-brace-format
+msgid "Reorder pages in {0}"
+msgstr "Réorganiser les pages dans {0}"
+
+#: frontend/src/components/SubmitForReviewButton.vue:147
+msgid "Saving your changes..."
+msgstr "Enregistrement de vos modifications..."
+
+#: frontend/src/components/NewSpaceDialog.vue:565
+msgid "Space Name is required."
+msgstr "Le nom de l'espace est requis."
+
+#: wiki/api/space_pdf.py:159
+msgid "Space not found"
+msgstr "Espace introuvable"
+
+#. Label of a Int field in DocType 'Wiki Change Request'
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.json:136
+msgid "Structure Version"
+msgstr "Version de structure"
+
+#: frontend/src/components/tiptap-extensions/upload-error.js:17
+msgid "The file could not be saved. Try again."
+msgstr "Le fichier n'a pas pu être enregistré. Réessayez."
+
+#: frontend/src/pages/ContributionReview.vue:218
+msgid "This change request"
+msgstr "Cette demande de modification"
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:1096
+msgid "This doc_key is already in use"
+msgstr "Ce doc_key est déjà utilisé"
+
+#: wiki/frappe_wiki/doctype/wiki_change_request/wiki_change_request.py:1348
+msgid "This draft just changed. Please try again."
+msgstr "Ce brouillon vient d'être modifié. Veuillez réessayer."
+
+#: frontend/src/components/tiptap-extensions/upload-error.js:12
+msgid "This file is too large to upload."
+msgstr "Ce fichier est trop volumineux pour être importé."
+
+#: frontend/src/components/PageDiff.vue:60
+msgid "This page is empty"
+msgstr "Cette page est vide"
+
+#: frontend/src/components/PageDiff.vue:60
+msgid "This page was empty"
+msgstr "Cette page était vide"
+
+#: wiki/api/__init__.py:400
+msgid "This PDF could not be read. The file may be damaged."
+msgstr "Ce PDF n'a pas pu être lu. Le fichier est peut-être endommagé."
+
+#: frontend/src/components/HistoryPanel.vue:189
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:66
+msgid "Uploading…"
+msgstr "Importation…"
+
+#: frontend/src/components/HistoryPanel.vue:190
+msgid "Yesterday"
+msgstr "Hier"
+
+#: frontend/src/components/NewSpaceDialog.vue:399
+msgid "Your browser blocked the GitHub window. Allow pop-ups for this site and try again."
+msgstr "Votre navigateur a bloqué la fenêtre GitHub. Autorisez les fenêtres surgissantes pour ce site et réessayez."
+
+#: frontend/src/pages/ContributionReview.vue:628
+#, python-brace-format
+msgid "{0} requested changes"
+msgstr "{0} a demandé des modifications"

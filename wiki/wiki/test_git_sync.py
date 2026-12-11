@@ -953,12 +953,12 @@ class TestGitSyncSpaceControls(FrappeTestCase):
 		"""Deleting a space tears down its documents, revisions and root group —
 		without the on_trash cascade these links raise LinkExistsError."""
 		space = _make_synced_space()
-		leaf = frappe.get_doc(
+		group = frappe.get_doc(
 			{
 				"doctype": "Wiki Document",
-				"title": "Leaf",
-				"route": f"{space.route}/leaf",
-				"content": "# Leaf",
+				"title": "Group",
+				"route": f"{space.route}/group",
+				"is_group": 1,
 				"parent_wiki_document": space.root_group,
 				"wiki_space": space.name,
 			}
@@ -967,9 +967,9 @@ class TestGitSyncSpaceControls(FrappeTestCase):
 			{
 				"doctype": "Wiki Document",
 				"title": "Nested",
-				"route": f"{space.route}/leaf/nested",
+				"route": f"{space.route}/group/nested",
 				"content": "# Nested",
-				"parent_wiki_document": leaf.name,
+				"parent_wiki_document": group.name,
 				"wiki_space": space.name,
 			}
 		).insert(ignore_permissions=True)
@@ -1516,6 +1516,34 @@ class TestLocalDocsPreview(FrappeTestCase):
 		third = preview_local_docs(self.folder, self.route)
 		self.assertEqual(third.name, first.name)
 		self.assertEqual([page.title for page in self.pages(third)], ["Set up"])
+
+	def test_sync_deletes_images_no_page_uses(self):
+		space = preview_local_docs(self.folder, self.route)
+		uploaded = frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_name": "uploaded.png",
+				"attached_to_doctype": "Wiki Space",
+				"attached_to_name": space.name,
+				"content": _PNG_1x1,
+			}
+		).insert()
+		old_url = frappe.get_value(
+			"File", {"attached_to_name": space.name, "file_name": ["like", "gitimg-%"]}, "file_url"
+		)
+
+		(self.folder / "img/logo.png").write_bytes(_PNG_1x1 + b"\0")
+		preview_local_docs(self.folder, self.route)
+
+		images = frappe.get_all(
+			"File",
+			filters={"attached_to_name": space.name, "file_name": ["like", "gitimg-%"]},
+			pluck="file_url",
+		)
+		self.assertEqual(len(images), 1)
+		self.assertNotEqual(images[0], old_url)
+		self.assertIn(images[0], self.pages(space)[0].content)
+		self.assertTrue(frappe.db.exists("File", uploaded.name))
 
 	def test_preview_matches_a_space_that_syncs_a_docs_folder(self):
 		space = _make_synced_space(docs_subdir="docs")

@@ -287,6 +287,34 @@ unmarked hunk. Baseline re-blessed: 287 marked blocks in 79 files.
 | Image class (`img-md`…) kept through a save (#1085) | `<img width class>` for any width or class | `<img class>` only when the image has a class; a width, an alignment or a dark version take upstream's `<picture>`; pre-merge `<img width>` still read; a resize drops a size class (`ImageNodeView.vue`, `sizedWidth`) |
 | Vendored Pele (Mermaid replacement) | — | `wiki/public/js/third_party/pele/` (fleet nginx denies `/vendor/`); Mermaid removed upstream |
 
+### The 3.7.0 merge (2026-12-11) — what moved in the divergence map
+
+Merge of the tag `v3.7.0` (`4ddc7dc06`; merge-base with our line = v3.5.0 `b7d605113`; 243 upstream commits,
+13 conflicting files). Measured with `fork_markers.py check --base <our tip> --head <merge> --upstream-base v3.7.0`:
+0 unmarked hunk.
+
+What upstream changed that matters to us:
+
+- **The HTML rendered from page content is sanitized** (`wiki/wiki/markdown.py`, `nh3`, #928): an author of a page
+  could no longer put a script into the page. Comes with the merge; `nh3~=0.3.7` joins `pyproject.toml` (it was
+  already on osiris). Our reader templates render through the same function, so nothing of ours bypasses it.
+- The search index holds what a reader sees (`_get_reader_text`, rendered HTML to text) and the patch
+  `rebuild_search_index` rebuilds it once per site at the next `migrate`.
+- v3.6 / v3.7: editing starts on Edit (the change request is named at submission), reordering pages in read mode,
+  a whole space as one cached PDF, a page-title suffix per space, an apps switcher, `user_type` in the user info.
+
+| Our change | Before | After the merge |
+| --- | --- | --- |
+| Mount the app after the French catalogue lands (`translationsReady`, 2026-08) | ours: `translation.js` returned the fetch, `main.js` awaited it | **upstream's**: `index.html` fetches the catalogue with the language of the page and `main.js` mounts on `window.translationsLoaded`; our function and its marker are gone |
+| Brand title `Wiki Neoffice` | `index.html` | kept, next to upstream's new script (contract below) |
+| Reader branch of the space store (`isReader`, `publicInfo`) | `liveTreeData` adapted the public tree node by node (`adaptReadonlyNode`) | `liveTree` feeds `publicInfo.data.tree` to upstream's `createTreeModel().applyServerTree()`, the same code as the editor's tree; `adaptReadonlyNode` and its `toPublished` import are gone |
+| Reader branch of the document panel | `useStartEditing` returned a `request` for a naming dialog | upstream's `starting` flag; our `userStore` / `isReader` lines stay |
+| `frappe.db.commit()` out of `migrate_to_wiki.py` (#2863) | removed by us, marker explaining | **removed upstream too**; the contract stays |
+| Image menu label, upload error (i18n) | inline | upstream reformatted the menu: our `__('Replace image')` is in its multi-line form |
+| Tests of the manual's ranking | `test_wiki_sqlite_search.py` (a file we added) | upstream added a file of the same name for its index tests: **theirs keeps the name**, ours moved to `test_neoffice_manual_search.py` |
+| `make_attachments_public` of `Wiki Page` | `wiki_page.json` | kept (the JSON cannot carry a marker); `modified` follows upstream's date so a migrate re-syncs it |
+| `patches.txt` | our block last | upstream's two new patches above, our block still last |
+
 ### What the next merge will fight over
 
 > The paragraph below was written before the 3.3.0 merge (when `upstream/version-3`
@@ -337,3 +365,6 @@ What an upstream merge must not bring back (`scripts/fork_contracts.py` of `bvis
 | --- | --- | --- | --- |
 | `wiki/wiki/doctype/wiki_feedback/wiki_feedback.json` | absent | `"role": "(Guest\|All)"` | #531: feedback goes through `submit_feedback` only, no visitor or portal account writes into the collection |
 | `wiki/wiki/doctype/migrate_to_wiki/migrate_to_wiki.py` | absent | `^\tfrappe\.db\.commit\(\)` | neoffice-maintenance#2863: a commit in the class body runs when the module is imported and commits the request or the test that loads the controller |
+| `frontend/index.html` | present | `<title>Wiki Neoffice</title>` | 2026-12-11: the tab of a client's manual reads the brand, upstream ships « Frappe Wiki » |
+| `frontend/src/stores/space.js` | present | `publicInfo\.value\?\.data\?\.tree` | 2026-12-11: a reader's tree comes with the public space (no editor resource, no permission error for a visitor) |
+| `package.json` | present | `"build": "if \[ -d 'wiki/public/frontend/assets' \]` | 2026-12-11: commit-the-build, an instance never rebuilds the SPA (4 GB of RAM) |
