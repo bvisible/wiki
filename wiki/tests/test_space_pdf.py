@@ -13,9 +13,18 @@ from wiki.tests.factory import WikiFixtures
 
 class TestSpacePdf(IntegrationTestCase):
 	def setUp(self):
+		# //// Neoffice — an anonymous visitor reads a public space only while the master switch
+		# //// Wiki Settings.enable_public_wiki is on (off by default), and our fork makes a space
+		# //// public through public_read (Wiki Space drops a Guest row the checkbox does not back).
+		# //// Upstream's guest download test only gave the space a Guest row, so here it got "Space not found".
+		public_wiki = patch("wiki.permissions.public_wiki_enabled", return_value=True)
+		public_wiki.start()
+		self.addCleanup(public_wiki.stop)
 		self.wiki = WikiFixtures()
 		self.addCleanup(self.wiki.destroy_all)
 		self.space = self.wiki.space(
+			# //// Neoffice — public_read: see the note above.
+			public_read=1,
 			roles=[("Guest", "Read")],
 			pages=[
 				{"title": "Intro"},
