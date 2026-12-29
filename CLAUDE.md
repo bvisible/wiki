@@ -4,6 +4,7 @@
 # Git Configuration
 
 ## Branch de production
+<!-- //// Neoffice — renamed from version-15 (fad3645f "docs(rules): this app is worked on in version-16 and tried on Horus"): Frappe 15 is abandoned since 29.12.2026, the branch is now version-16 -->
 - **Branche:** `version-16`
 - **Remote:** `origin` (bvisible)
 
@@ -16,6 +17,7 @@
 ## Règles
 1. TOUJOURS push sur `origin`, JAMAIS sur `upstream`
 2. Pour sync: `git fetch upstream && git merge upstream/master`
+<!-- //// Neoffice — renamed from version-15 (fad3645f "docs(rules): this app is worked on in version-16 and tried on Horus"): Frappe 15 is abandoned since 29.12.2026, the work branch is now version-16 -->
 3. Branch de travail: `version-16`
 
 ## Build pipeline (commit-the-build)
@@ -24,6 +26,7 @@
 
 ### Comment ça marche
 
+<!-- //// Neoffice — renamed from version-15 (fad3645f "docs(rules): this app is worked on in version-16 and tried on Horus"): Frappe 15 is abandoned since 29.12.2026, pushes now target version-16 -->
 1. Modif d'un fichier source (`frontend/...`) en local → `git commit` → `git push origin version-16`. **Ne pas builder localement.**
 2. Le workflow `.github/workflows/build-frontend.yml` détecte le push, lance `yarn build` sur ubuntu-latest (~1-2 min) et commit les artefacts back avec un commit `[skip-build] frontend artifacts for <SHA>` (par `github-actions[bot]`).
 3. Sur les instances clients, le pipeline d'update fait `git pull` (ramène ton commit + le commit du bot). Quand `bench build --app wiki` tourne, il appelle `yarn build` à la racine — **le `package.json` voit les artefacts déjà présents et skip vite** (gate). Plus d'OOM-kill.
