@@ -4,7 +4,7 @@
 # Git Configuration
 
 ## Branch de production
-- **Branche:** `version-15`
+- **Branche:** `version-16`
 - **Remote:** `origin` (bvisible)
 
 ## Upstream (lecture seule)
@@ -16,7 +16,7 @@
 ## Règles
 1. TOUJOURS push sur `origin`, JAMAIS sur `upstream`
 2. Pour sync: `git fetch upstream && git merge upstream/master`
-3. Branch de travail: `version-15`
+3. Branch de travail: `version-16`
 
 ## Build pipeline (commit-the-build)
 
@@ -24,7 +24,7 @@
 
 ### Comment ça marche
 
-1. Modif d'un fichier source (`frontend/...`) en local → `git commit` → `git push origin version-15`. **Ne pas builder localement.**
+1. Modif d'un fichier source (`frontend/...`) en local → `git commit` → `git push origin version-16`. **Ne pas builder localement.**
 2. Le workflow `.github/workflows/build-frontend.yml` détecte le push, lance `yarn build` sur ubuntu-latest (~1-2 min) et commit les artefacts back avec un commit `[skip-build] frontend artifacts for <SHA>` (par `github-actions[bot]`).
 3. Sur les instances clients, le pipeline d'update fait `git pull` (ramène ton commit + le commit du bot). Quand `bench build --app wiki` tourne, il appelle `yarn build` à la racine — **le `package.json` voit les artefacts déjà présents et skip vite** (gate). Plus d'OOM-kill.
 
@@ -107,7 +107,7 @@ Use Tracer bullets comes from the Pragmatic Programmer. When building systems, y
 <!-- //// Neoffice — rewritten. Upstream tells the reader to ignore the fork and
      //// push branches to frappe/wiki; on this branch the canonical remote is
      //// origin (bvisible/wiki) and upstream is read-only. -->
-* Notre repo canonique est `bvisible/wiki` (`origin`), branche `version-15` —
+* Notre repo canonique est `bvisible/wiki` (`origin`), branche `version-16` —
   on y pousse directement, sans PR. `upstream` (`frappe/wiki`) est en lecture
   seule et sert à récupérer les releases amont.
 * Contribuer un correctif générique en amont (facultatif) : brancher depuis
