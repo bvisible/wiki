@@ -472,6 +472,23 @@
 	cursor: zoom-in;
 }
 
+/* //// Neoffice — a guided tour (`.neo-tour`, a player framed from our site) is as wide as the text, like the clips above. Upstream
+ * caps every iframe of a page at 720px (tailwind.css, `.wiki-rendered iframe`): on a wide screen the tour was a small box in the
+ * middle of a 1000px text. The height the pages ask for, 16:9 plus the player's controls, is cut by the HTML sanitizer
+ * (`calc(56.25cqw + 186px)` becomes `calc(,`), so it is computed here: 186px of controls, and never under the 544px that a phone
+ * needs to show a step and its explanation. `!important` beats the inline height of the page, should the sanitizer keep it one day.
+ * Asked on 2026-12-30: a video is read at the width of the page before anyone needs the full screen. */
+#wiki-content .neo-tour > div:has(> iframe) {
+	container-type: inline-size;
+	max-width: min(100%, var(--neo-text-width, 100ch));
+}
+
+#wiki-content .neo-tour iframe {
+	width: 100%;
+	max-width: none;
+	height: max(544px, calc(56.25cqw + 186px)) !important;
+}
+
 #video-viewer {
 	position: fixed;
 	inset: 0;
