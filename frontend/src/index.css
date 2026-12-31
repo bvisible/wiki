@@ -102,3 +102,15 @@ html[data-theme="light"] {
 .dialog-content[data-state] {
 	animation: none !important;
 }
+
+/* //// Neoffice — added: under 40rem, the row above a page keeps only the icon of our two buttons (PDF, Preview). Beside our menu,
+   //// the list of pages and an open drawer it can be 400px wide on a 1440px screen, which upstream's layout never is. A container
+   //// query and not a breakpoint: what is narrow is the row, not the window. */
+.neo-page-head {
+	container: neo-page-head / inline-size;
+}
+@container neo-page-head (max-width: 40rem) {
+	.neo-page-head-label {
+		display: none;
+	}
+}

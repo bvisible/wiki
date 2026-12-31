@@ -13,7 +13,7 @@
 		<template #prefix>
 			<span class="lucide-eye size-4" aria-hidden="true" />
 		</template>
-		<span class="max-sm:hidden">{{ __('Preview') }}</span>
+		<span class="neo-page-head-label max-sm:hidden">{{ __('Preview') }}</span>
 	</Button>
 </template>
 

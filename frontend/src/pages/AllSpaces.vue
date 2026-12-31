@@ -155,12 +155,10 @@
 							</ListRow>
 						</template>
 
-						<!-- //// Neoffice — class added: the pin button of a row shows when the row is pointed at. -->
 						<ListRow
 							v-for="space in orderedSpaces"
 							v-else
 							:key="space.name"
-							class="group/space"
 							:route="{ name: 'SpaceDetails', params: { spaceId: space.name } }"
 						>
 							<ListCell>
@@ -181,8 +179,8 @@
 										<Tooltip :text="isPinned(space.name) ? __('Unpin from top') : __('Pin to top')">
 											<button
 												type="button"
-												class="flex shrink-0 rounded-4 p-0.5 text-ink-gray-5 hover:bg-surface-gray-3 hover:text-ink-gray-8 focus-visible:opacity-100"
-												:class="isPinned(space.name) ? 'text-ink-gray-8' : 'opacity-0 group-hover/space:opacity-100 max-md:opacity-100'"
+												class="flex shrink-0 rounded-4 p-0.5 hover:bg-surface-gray-3 hover:text-ink-gray-8"
+												:class="isPinned(space.name) ? 'text-ink-gray-8' : 'text-ink-gray-4'"
 												:aria-label="isPinned(space.name) ? __('Unpin from top') : __('Pin to top')"
 												:aria-pressed="isPinned(space.name)"
 												data-testid="pin-space"

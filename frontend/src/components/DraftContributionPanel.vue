@@ -1,8 +1,9 @@
 <template>
 	<div class="h-full flex flex-col">
 		<div v-if="crPage && crPage.doc_key === props.docKey" class="h-full flex flex-col">
-			<div class="flex h-12 shrink-0 items-center gap-2 border-b border-outline-gray-2 bg-surface-base px-3 sm:px-5">
-				<Breadcrumbs :items="breadcrumbs" class="bidi-crumbs min-w-0 flex-1" />
+			<!-- //// Neoffice — neo-page-head and overflow-hidden added, as on a page's own row (WikiDocumentPanel.vue, rule in index.css). -->
+			<div class="neo-page-head flex h-12 shrink-0 items-center gap-2 border-b border-outline-gray-2 bg-surface-base px-3 sm:px-5">
+				<Breadcrumbs :items="breadcrumbs" class="bidi-crumbs min-w-0 flex-1 overflow-hidden" />
 
 				<div class="flex shrink-0 items-center gap-2">
 					<!-- //// Neoffice — added: this new page as a client will see it. -->

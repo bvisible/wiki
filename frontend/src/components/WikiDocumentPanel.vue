@@ -5,9 +5,12 @@
 			     left, what you can do with it on the right. A synced page is
 			     owned by the repo, so it offers the round trip to GitHub
 			     instead of an edit flow. -->
-			<div class="flex h-12 shrink-0 items-center gap-2 border-b border-outline-gray-2 px-3 sm:px-5">
+			<!-- //// Neoffice — neo-page-head added on the row and overflow-hidden on the trail (rule in index.css): beside
+			     //// our menu, the list of pages and an open drawer, this row can be 400px wide on a 1440px screen, which upstream's
+			     //// layout never is; the trail ran under the buttons and « Submit » left the screen. -->
+			<div class="neo-page-head flex h-12 shrink-0 items-center gap-2 border-b border-outline-gray-2 px-3 sm:px-5">
 				<div class="flex min-w-0 flex-1 items-center gap-1">
-					<Breadcrumbs :items="breadcrumbs" class="bidi-crumbs min-w-0" />
+					<Breadcrumbs :items="breadcrumbs" class="bidi-crumbs min-w-0 overflow-hidden" />
 					<Tooltip v-if="displayPublished" :text="__('Open live page')">
 						<Button
 							variant="ghost"
@@ -30,12 +33,15 @@
 					<Button
 						v-if="wikiDoc.doc?.route && !wikiDoc.doc?.is_group"
 						variant="ghost"
+						:aria-label="__('PDF')"
+						:title="__('PDF')"
 						@click="downloadPdf"
 					>
 						<template #prefix>
 							<span class="lucide-download size-4" aria-hidden="true" />
 						</template>
-						{{ __('PDF') }}
+						<!-- //// Neoffice — in a span, so that a narrow row keeps the icon only (index.css). -->
+						<span class="neo-page-head-label">{{ __('PDF') }}</span>
 					</Button>
 					<Button
 						v-if="readonly && githubEditUrl"
