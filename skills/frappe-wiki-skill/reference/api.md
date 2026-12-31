@@ -58,6 +58,12 @@ does moving a node under itself or one of its descendants. Nothing in the batch 
 
 `change_type` ∈ `added` \| `modified` \| `deleted` \| `reordered`.
 
+<!-- //// Neoffice — added: the preview of our fork (wiki_change_request/draft_preview.py). -->
+**See it as a reader will, before the merge**: open `/wiki-preview/<change request>?page=<doc_key>` in a browser signed in
+as someone who may read the change request. It is the public reader itself (menu, width, videos) with the change request's
+pages laid over the live ones. Without `page`, it opens the first changed page. A guest is sent to the login, anyone else
+gets a 404, and nothing is published or cached.
+
 ## Create / edit
 
 ### `$CR.get_or_create_draft_change_request`

@@ -4,6 +4,16 @@
 			<Breadcrumbs :items="breadcrumbs" class="bidi-crumbs min-w-0 flex-1" />
 
 			<div class="flex shrink-0 items-center gap-2">
+				<!-- //// Neoffice — added: the pages of this change request in the real reader, before they are published. -->
+				<Button
+					v-if="canPreview"
+					variant="outline"
+					icon-left="lucide-eye"
+					:title="__('See these pages as a reader will')"
+					@click="openPreview()"
+				>
+					{{ __('Preview') }}
+				</Button>
 				<Button
 					v-if="canEditInReview"
 					variant="outline"
@@ -245,12 +255,15 @@
 					</div>
 
 					<div v-else-if="pages.length" class="space-y-4">
+						<!-- //// Neoffice — can-preview and @preview added: each page opens in the reader. -->
 						<PageDiff
 							v-for="page in pages"
 							:key="page.doc_key"
 							:page="page"
 							:view="view"
 							:changes-only="changesOnly"
+							:can-preview="canPreview"
+							@preview="openPreview(page.doc_key)"
 						/>
 					</div>
 
@@ -393,6 +406,7 @@ import { documentNameFor } from '@/composables/useChangeRequestActions';
 import { useDiffView } from '@/composables/useDiffView';
 import { useMobile } from '@/composables/useMobile';
 import { statusTheme } from '@/lib/changeRequestStatus';
+import { draftPreviewUrl, hasPreview } from '@/lib/draftPreview'; //// Neoffice — added, see canPreview.
 import { destructiveMenuOption } from '@/lib/menu';
 import { useChangeRequestStore } from '@/stores/changeRequest';
 import { useSpaceStore } from '@/stores/space';
@@ -456,6 +470,16 @@ const review = createResource({
 	auto: true,
 });
 const pages = computed(() => review.data?.pages ?? []);
+//// Neoffice — added: the preview in the reader (upstream removed its own, a527a363). Once merged, the live page says it all.
+const canPreview = computed(
+	() =>
+		Boolean(changeRequest.doc) &&
+		changeRequest.doc.status !== 'Merged' &&
+		pages.value.some(hasPreview),
+);
+function openPreview(docKey) {
+	window.open(draftPreviewUrl(props.changeRequestId, docKey), '_blank');
+}
 const authorName = computed(
 	() => review.data?.author.full_name || changeRequest.doc?.owner,
 );

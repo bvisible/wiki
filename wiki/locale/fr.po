@@ -5871,3 +5871,27 @@ msgstr "Votre navigateur a bloqué la fenêtre GitHub. Autorisez les fenêtres s
 #, python-brace-format
 msgid "{0} requested changes"
 msgstr "{0} a demandé des modifications"
+
+#: wiki/templates/wiki/includes/draft_preview_bar.html:9
+msgid "Clients do not see these changes yet."
+msgstr "Les clients ne voient pas encore ces modifications."
+
+#: wiki/templates/wiki/includes/draft_preview_bar.html:11
+msgid "This page stays unpublished after the merge."
+msgstr "Cette page reste non publiée après la fusion."
+
+#: wiki/templates/wiki/includes/draft_preview_bar.html:14
+msgid "Back to the draft"
+msgstr "Retour au brouillon"
+
+#: frontend/src/components/PreviewDraftButton.vue:9
+msgid "See this page as a reader will"
+msgstr "Voir cette page comme la verra un lecteur"
+
+#: frontend/src/pages/ContributionReview.vue:13
+msgid "See these pages as a reader will"
+msgstr "Voir ces pages comme les verra un lecteur"
+
+#: frontend/src/composables/useChangeRequestActions.js:73
+msgid "previewing"
+msgstr "l'aperçu"

@@ -1375,6 +1375,16 @@ def get_page_html(name: str) -> dict:
 @frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
 def get_page_data(route: str) -> dict:
 	"""Page data for client-side navigation between pages of an already rendered space."""
+	# //// Neoffice — a page of a draft's preview: its text is the change request's, under the change request's own
+	# //// permissions (draft_preview.py). Without it every click in the preview's menu fails first, then reloads.
+	from wiki.frappe_wiki.doctype.wiki_change_request.draft_preview import (
+		PREVIEW_ROUTE,
+		get_draft_navigation_data,
+	)
+
+	if route.startswith(PREVIEW_ROUTE + "/"):
+		return get_draft_navigation_data(route)
+
 	doc_name = frappe.db.get_value(
 		"Wiki Document", {"route": route, "is_published": 1, "is_external_link": 0}, "name"
 	)

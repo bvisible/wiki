@@ -25,6 +25,19 @@
 			<span v-if="summary.length" class="ms-auto shrink-0 text-xs text-ink-gray-5">
 				<template v-for="(part, index) in summary" :key="part"><template v-if="index">, </template><bdi>{{ part }}</bdi></template>
 			</span>
+			<!-- //// Neoffice — added: this page of the change request, as a client will see it. -->
+			<Button
+				v-if="canPreview && hasPreview(page)"
+				variant="ghost"
+				size="sm"
+				icon-left="lucide-eye"
+				class="shrink-0"
+				:class="{ 'ms-auto': !summary.length }"
+				data-testid="page-diff-preview"
+				@click="$emit('preview')"
+			>
+				{{ __('Preview') }}
+			</Button>
 		</header>
 
 		<div v-if="page.change_type === 'reordered'" class="flex flex-wrap items-center gap-3 p-4 text-sm">
@@ -126,7 +139,8 @@ import {
 	splitBlocks,
 	summarize,
 } from '@/lib/blockDiff';
-import { Badge } from 'frappe-ui';
+import { hasPreview } from '@/lib/draftPreview'; //// Neoffice — added, see the header.
+import { Badge, Button } from 'frappe-ui'; //// Neoffice — Button added for the preview.
 import {
 	computed,
 	defineAsyncComponent,
@@ -143,7 +157,9 @@ const props = defineProps({
 	page: { type: Object, required: true },
 	view: { type: String, default: 'split' },
 	changesOnly: { type: Boolean, default: false },
+	canPreview: { type: Boolean, default: false }, //// Neoffice — added; false in the version history.
 });
+defineEmits(['preview']); //// Neoffice — added.
 
 const DiffViewer = defineAsyncComponent(() => import('./DiffViewer.vue'));
 

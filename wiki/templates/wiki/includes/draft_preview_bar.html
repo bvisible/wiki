@@ -1,0 +1,14 @@
+{# //// Neoffice — added file (no upstream equivalent). The strip at the foot of a draft's preview (draft_preview.py):
+   it says that clients do not see this page yet, and leads back to the change request. It floats over the page, so the
+   page above it keeps the exact layout a client will get. #}
+<aside class="neo-draft-preview" x-data aria-label="{{ _('Preview') | e }}">
+    <span class="neo-draft-preview-text">
+        <strong>{{ _("Preview") }}</strong>
+        <bdi class="neo-draft-preview-title">{{ draft_preview.title }}</bdi>
+        <span>{{ _("Clients do not see these changes yet.") }}</span>
+        {% if draft_preview.unpublished_route %}
+        <span x-show="$store.navigation.currentRoute === {{ draft_preview.unpublished_route | tojson | forceescape }}">{{ _("This page stays unpublished after the merge.") }}</span>
+        {% endif %}
+    </span>
+    <a href="{{ draft_preview.url | e }}">{{ _("Back to the draft") }}</a>
+</aside>

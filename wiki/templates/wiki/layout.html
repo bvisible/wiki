@@ -162,6 +162,8 @@
     </script>
     {% if enable_view_tracking %}{% include "templates/wiki/includes/page_view.html" %}{% endif %}
     {% if live_reload %}{% include "templates/wiki/includes/live_reload.html" %}{% endif %}
+    {# //// Neoffice — added: the strip that says this page is a draft's preview (draft_preview.py). #}
+    {% if draft_preview %}{% include "templates/wiki/includes/draft_preview_bar.html" %}{% endif %}
 </body>
 {% block scripts %} {% endblock %}
 </html>

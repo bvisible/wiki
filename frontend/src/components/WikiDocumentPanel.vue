@@ -111,6 +111,8 @@
 					<!-- Each button decides its own visibility; empty:hidden drops the divider when none show. -->
 					<div class="ms-1 flex items-center gap-2 border-s border-outline-gray-2 ps-3 empty:hidden">
 						<!-- The phone header has no room for it; the strip above carries it. -->
+						<!-- //// Neoffice — added: this page as a client will see it. -->
+						<PreviewDraftButton :doc-key="wikiDoc.doc?.doc_key" />
 						<MergeChangeRequestButton v-if="!isMobile" />
 						<SubmitForReviewButton />
 						<FinishEditingButton />
@@ -292,6 +294,7 @@ import HistoryPanel from './HistoryPanel.vue';
 import MergeChangeRequestButton from './MergeChangeRequestButton.vue';
 import PageMetaLine from './PageMetaLine.vue';
 import PageSettingsPanel from './PageSettingsPanel.vue';
+import PreviewDraftButton from './PreviewDraftButton.vue'; //// Neoffice — added, see the header row.
 import SubmitForReviewButton from './SubmitForReviewButton.vue';
 import VersionDiff from './VersionDiff.vue';
 import WikiPageReader from './WikiPageReader.vue';

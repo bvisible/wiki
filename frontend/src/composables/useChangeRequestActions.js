@@ -1,5 +1,6 @@
 import { call, getCachedDocumentResource, toast } from 'frappe-ui';
 
+import { draftPreviewUrl } from '../lib/draftPreview'; //// Neoffice — added, see previewDraft.
 import { requestEditorFlush } from '../lib/editorContentSync';
 import router from '../router';
 import { useChangeRequestStore } from '../stores/changeRequest';
@@ -64,6 +65,22 @@ export function useChangeRequestActions() {
 				changeRequestId: crStore.currentChangeRequest.name,
 			},
 		});
+	}
+
+	//// Neoffice — added: the page being edited, in the real reader. The tab opens before anything is awaited, or the
+	//// browser blocks it as a pop-up; the preview reads the saved change request, so unsaved edits go first.
+	async function previewDraft(docKey) {
+		const tab = window.open('', '_blank');
+		const saved = await flushUnsavedPages();
+		const blockerMessage = saved ? finalizationError(__('previewing')) : null;
+		if (blockerMessage) toast.error(blockerMessage);
+		if (!saved || blockerMessage) {
+			tab?.close();
+			return;
+		}
+		const url = draftPreviewUrl(crStore.currentChangeRequest?.name, docKey);
+		if (tab) tab.location = url;
+		else window.location.assign(url);
 	}
 
 	async function submitForReview() {
@@ -182,6 +199,7 @@ export function useChangeRequestActions() {
 	return {
 		flushUnsavedPages,
 		viewChanges,
+		previewDraft, //// Neoffice — added, see above.
 		submitForReview,
 		discardChangeRequest,
 		mergeChangeRequest,

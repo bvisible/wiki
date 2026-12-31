@@ -5106,3 +5106,26 @@ msgstr ""
 msgid "{} Under Review"
 msgstr ""
 
+#: wiki/templates/wiki/includes/draft_preview_bar.html:9
+msgid "Clients do not see these changes yet."
+msgstr ""
+
+#: wiki/templates/wiki/includes/draft_preview_bar.html:11
+msgid "This page stays unpublished after the merge."
+msgstr ""
+
+#: wiki/templates/wiki/includes/draft_preview_bar.html:14
+msgid "Back to the draft"
+msgstr ""
+
+#: frontend/src/components/PreviewDraftButton.vue:9
+msgid "See this page as a reader will"
+msgstr ""
+
+#: frontend/src/pages/ContributionReview.vue:13
+msgid "See these pages as a reader will"
+msgstr ""
+
+#: frontend/src/composables/useChangeRequestActions.js:73
+msgid "previewing"
+msgstr ""

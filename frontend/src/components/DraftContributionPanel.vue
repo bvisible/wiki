@@ -5,6 +5,8 @@
 				<Breadcrumbs :items="breadcrumbs" class="bidi-crumbs min-w-0 flex-1" />
 
 				<div class="flex shrink-0 items-center gap-2">
+					<!-- //// Neoffice — added: this new page as a client will see it. -->
+					<PreviewDraftButton :doc-key="props.docKey" />
 					<MergeChangeRequestButton v-if="!isMobile" />
 					<SubmitForReviewButton />
 					<FinishEditingButton />
@@ -155,6 +157,7 @@ import { useRouter } from 'vue-router';
 import { useMobile } from '../composables/useMobile';
 import FinishEditingButton from './FinishEditingButton.vue';
 import MergeChangeRequestButton from './MergeChangeRequestButton.vue';
+import PreviewDraftButton from './PreviewDraftButton.vue'; //// Neoffice — added, see the header row.
 import SubmitForReviewButton from './SubmitForReviewButton.vue';
 import WikiEditor from './WikiEditor.vue';
 

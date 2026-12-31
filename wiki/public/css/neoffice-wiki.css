@@ -614,3 +614,82 @@ body.video-viewer-open {
 		scroll-margin-top: 4.5rem;
 	}
 }
+
+/* ============================================================
+ * 10. The strip of a draft's preview (includes/draft_preview_bar.html)
+ *     Over the page, never in its flow: the page keeps the layout a client will get.
+ * ============================================================ */
+
+.neo-draft-preview {
+	position: fixed;
+	z-index: 30;
+	bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	max-width: min(56rem, calc(100vw - 2rem));
+	padding: 0.625rem 0.625rem 0.625rem 1rem;
+	border-radius: 0.75rem;
+	background: var(--ink-gray-9);
+	color: var(--surface-base);
+	font-size: 0.875rem;
+	line-height: 1.35;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+.neo-draft-preview-text {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.625rem;
+	min-width: 0;
+}
+
+.neo-draft-preview-title {
+	overflow: hidden;
+	max-width: 22rem;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.neo-draft-preview a {
+	flex-shrink: 0;
+	padding: 0.375rem 0.75rem;
+	border-radius: 0.5rem;
+	background: var(--surface-base);
+	color: var(--ink-gray-9);
+	font-weight: 500;
+}
+
+.neo-draft-preview a:focus-visible {
+	outline: 2px solid var(--surface-base);
+	outline-offset: 2px;
+}
+
+/* the last lines of the page stay readable above the strip */
+@media (min-width: 1024px) {
+	body:has(.neo-draft-preview) .neo-wiki-article {
+		padding-bottom: 5rem;
+	}
+}
+
+@media (max-width: 1023px) {
+	/* the round Menu button keeps the right corner */
+	.neo-draft-preview {
+		left: calc(1rem + env(safe-area-inset-left, 0px));
+		transform: none;
+		max-width: calc(100vw - 9rem);
+	}
+
+	.neo-draft-preview-text > :not(strong) {
+		display: none;
+	}
+}
+
+@media print {
+	.neo-draft-preview {
+		display: none;
+	}
+}

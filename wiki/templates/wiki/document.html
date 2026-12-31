@@ -72,6 +72,9 @@
                         <template x-if="copied">{{ render_icon("check", "text-[var(--ink-green-7)]") }}</template>
                     </button>
                     {% if wiki_space.allow_pdf_download or show_ai_actions %}
+                    {# //// Neoffice — in a draft's preview the menu is drawn and does nothing (inert): the PDF and the assistants
+                       //// only know the published page. #}
+                    <div class="contents"{% if draft_preview %} inert{% endif %}>
                     {% call more_menu() %}
                         {% if wiki_space.allow_pdf_download %}
                         {{ download_action_item(text=_("Download"), description=_("Download this page as a PDF"), action="downloadPage", state="downloads.page") }}
@@ -82,6 +85,8 @@
                         {{ page_action_item(text=_("Open in Claude"), description=_("Ask Claude about this page"), icon="claude", href_expr="getAIUrl('claude')", click="capturePageAction('claude')", target="_blank") }}
                         {% endif %}
                     {% endcall %}
+                    {# //// Neoffice — closes the inert box opened above. #}
+                    </div>
                     {% endif %}
                 </div>
             </div>
@@ -137,7 +142,10 @@
                 {{ _("Last updated {0}").format(last_updated) }}
             </div>
             {% if wiki_space and wiki_space.enable_feedback_collection %}
+            {# //// Neoffice — inert in a draft's preview: a colleague's click would count as a reader's opinion. #}
+            <div{% if draft_preview %} inert{% endif %}>
             {% include "templates/wiki/includes/feedback_widget.html" %}
+            </div>
             {% endif %}
         </div>
     </article>
