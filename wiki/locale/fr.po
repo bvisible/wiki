@@ -5895,3 +5895,102 @@ msgstr "Voir ces pages comme les verra un lecteur"
 #: frontend/src/composables/useChangeRequestActions.js:73
 msgid "previewing"
 msgstr "l'aperçu"
+
+#: frontend/src/components/CommandPalette.vue:436
+#: frontend/src/components/TextSearchResults.vue:5
+#: frontend/src/components/TextSearchResults.vue:6
+msgid "In the text"
+msgstr "Dans le texte"
+
+#: frontend/src/components/NeoCockpitWikiSidebar.vue:94
+msgid "Search the wiki"
+msgstr "Rechercher dans le wiki"
+
+#: frontend/src/components/NeoCockpitWikiSidebar.vue:152
+msgid "Pinned"
+msgstr "Espaces épinglés"
+
+#: frontend/src/components/WikiDocumentList.vue:11
+msgid "Title or text of a page..."
+msgstr "Titre ou texte d'une page..."
+
+#: frontend/src/components/WikiDocumentList.vue:33
+msgid "No title matches \"{0}\""
+msgstr "Aucun titre ne correspond à « {0} »"
+
+#: frontend/src/components/TextSearchResults.vue:32
+msgid "No text matches \"{0}\""
+msgstr "Aucun texte ne correspond à « {0} »"
+
+#: frontend/src/components/WikiDocumentList.vue:512
+#: frontend/src/components/WikiTree.vue:417
+#: frontend/src/components/PublishPagesDialog.vue:6
+msgid "Publish or unpublish several pages"
+msgstr "Publier ou dépublier plusieurs pages"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:101
+msgid "Image width"
+msgstr "Largeur de l'image"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:123
+#: wiki/templates/wiki/includes/sidebar.html:9
+#: wiki/templates/wiki/includes/sidebar.html:35
+msgid "px"
+msgstr "px"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:124
+msgid "Width in pixels"
+msgstr "Largeur en pixels"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:406
+msgid "{0} pixels wide"
+msgstr "{0} pixels de large"
+
+#: frontend/src/components/tiptap-extensions/ImageNodeView.vue:407
+msgid "The whole width of the page"
+msgstr "Toute la largeur de la page"
+
+#: frontend/src/components/PublishPagesDialog.vue:15
+#: frontend/src/components/PublishPagesDialog.vue:16
+msgid "Title or group..."
+msgstr "Titre ou groupe..."
+
+#: frontend/src/components/PublishPagesDialog.vue:28
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: frontend/src/components/PublishPagesDialog.vue:35
+msgid "{0} of {1} selected"
+msgstr "{0} sur {1} sélectionnées"
+
+#: frontend/src/components/PublishPagesDialog.vue:64
+msgid "No pages found"
+msgstr "Aucune page trouvée"
+
+#: frontend/src/components/PublishPagesDialog.vue:70
+msgid "The change joins your change request. Readers see it once the request is merged."
+msgstr "Le changement rejoint votre demande de modification. Les lecteurs le voient une fois la demande fusionnée."
+
+#: frontend/src/components/PublishPagesDialog.vue:79
+msgid "Unpublish ({0})"
+msgstr "Dépublier ({0})"
+
+#: frontend/src/components/PublishPagesDialog.vue:86
+msgid "Publish ({0})"
+msgstr "Publier ({0})"
+
+#: frontend/src/components/PublishPagesDialog.vue:182
+msgid "Publish pages in {0}"
+msgstr "Publier des pages de {0}"
+
+#: frontend/src/components/PublishPagesDialog.vue:183
+msgid "Unpublish pages in {0}"
+msgstr "Dépublier des pages de {0}"
+
+#: frontend/src/components/PublishPagesDialog.vue:200
+msgid "{0} pages will be published"
+msgstr "{0} pages seront publiées"
+
+#: frontend/src/components/PublishPagesDialog.vue:201
+msgid "{0} pages will be unpublished"
+msgstr "{0} pages seront dépubliées"

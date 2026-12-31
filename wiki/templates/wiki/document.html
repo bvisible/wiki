@@ -56,9 +56,13 @@
             </div>
             {% else %}
             {#- Folder and page actions share one quiet row, so the title keeps its full width. -#}
-            <div class="flex items-center gap-3 min-h-7 pb-2">
-                <span data-wiki-folder-eyebrow class="text-base-medium text-[var(--ink-gray-6)] truncate" {% if not folder_name %}hidden{% endif %}>{{ folder_name or "" }}</span>
-                <div class="ms-auto flex items-center gap-0.5 -me-1.5" data-testid="page-actions">
+            {# //// Neoffice — the page actions are written once (`page_actions`) and drawn in two places: here under 1024px, and in
+               //// the top bar from there on (includes/header.html), where they stay in sight however far one has scrolled. Asked for
+               //// in October and done then (0d1aac9d); the 3.4.0 merge took them back to this row, which leaves the screen with the
+               //// title. The bar's copy is teleported by Alpine, so both share this component's state (copied, downloads) and
+               //// upstream's code is unchanged. Added too: the PDF as a button of its own; upstream keeps it in the « ⋯ » menu.
+               //// contract `page-actions-in-top-bar` of NEOFFICE_FORK_MARKERS.md. #}
+            {% set page_actions %}
                     {% if can_edit %}
                     <a href="{{ doc.get_edit_link() }}"
                        {% if wiki_space.git_synced %}target="_blank" rel="noopener"{% endif %}
@@ -71,6 +75,23 @@
                         <template x-if="!copied">{{ render_icon("copy") }}</template>
                         <template x-if="copied">{{ render_icon("check", "text-[var(--ink-green-7)]") }}</template>
                     </button>
+                    {% if wiki_space.allow_pdf_download %}
+                    {# //// Neoffice — added button, see page_actions above; inert in a draft's preview, like the menu below. #}
+                    <span class="contents"{% if draft_preview %} inert{% endif %}>
+                    <button @click="downloadPage()"
+                            :disabled="downloads.page.busy"
+                            :aria-busy="downloads.page.busy"
+                            aria-label="{{ _('Download this page as a PDF') }}"
+                            title="{{ _('Download this page as a PDF') }}"
+                            :title='downloads.page.failed ? {{ _("Download failed. Try again.") | tojson }} : {{ _("Download this page as a PDF") | tojson }}'
+                            :class="{ 'neo-page-action-failed': downloads.page.failed }"
+                            data-testid="page-pdf"
+                            class="{{ ghost_icon_button }} disabled:cursor-wait disabled:opacity-70">
+                        <template x-if="!downloads.page.busy">{{ render_icon("download") }}</template>
+                        <template x-if="downloads.page.busy">{{ render_icon("loader", "animate-spin") }}</template>
+                    </button>
+                    </span>
+                    {% endif %}
                     {% if wiki_space.allow_pdf_download or show_ai_actions %}
                     {# //// Neoffice — in a draft's preview the menu is drawn and does nothing (inert): the PDF and the assistants
                        //// only know the published page. #}
@@ -88,8 +109,16 @@
                     {# //// Neoffice — closes the inert box opened above. #}
                     </div>
                     {% endif %}
-                </div>
+            {# //// Neoffice — end of page_actions; the row and the teleport below draw it (upstream: the row alone, at every width). #}
+            {% endset %}
+            <div class="neo-page-eyebrow flex items-center gap-3 min-h-7 pb-2">
+                <span data-wiki-folder-eyebrow class="text-base-medium text-[var(--ink-gray-6)] truncate" {% if not folder_name %}hidden{% endif %}>{{ folder_name or "" }}</span>
+                <div class="ms-auto flex items-center gap-0.5 -me-1.5 lg:hidden" data-testid="page-actions">{{ page_actions }}</div>
             </div>
+            {# //// Neoffice — added: the same actions, drawn in the top bar (see page_actions above). #}
+            <template x-teleport="#neo-page-actions-bar">
+                <div class="flex items-center gap-0.5" data-testid="page-actions-bar">{{ page_actions }}</div>
+            </template>
             <h1 id="wiki-page-title" class="text-4xl-semibold text-[var(--ink-gray-9)]">{{ doc.title }}</h1>
             {% endif %}
         </header>

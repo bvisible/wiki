@@ -72,8 +72,16 @@ class WikiSpace(Document):
 	# //// Roles table, which nobody reads and which a migration patch silently
 	# //// filled in. This mirrors that row into one honest checkbox so the answer
 	# //// to "is this space on the open internet?" is visible at a glance.
+	# //// Whichever of the two was just changed decides. The app's Access panel writes the rows and does not know the
+	# //// checkbox, which used to win every time: taking Guest out in the app put it straight back, with a message of
+	# //// success, and the space stayed public; adding it was undone the same way.
 	def sync_public_read_with_guest_role(self):
 		has_guest = any((r.role or "") == "Guest" for r in (self.roles or []))
+		before = self.get_doc_before_save()
+		if before and bool(self.public_read) == bool(before.public_read):
+			had_guest = any((r.role or "") == "Guest" for r in (before.roles or []))
+			if has_guest != had_guest:
+				self.public_read = int(has_guest)
 		if self.public_read and not has_guest:
 			self.append("roles", {"role": "Guest", "permission_level": "Read"})
 		elif not self.public_read and has_guest:

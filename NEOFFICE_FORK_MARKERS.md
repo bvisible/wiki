@@ -368,3 +368,80 @@ What an upstream merge must not bring back (`scripts/fork_contracts.py` of `bvis
 | `frontend/index.html` | present | `<title>Wiki Neoffice</title>` | 2026-12-11: the tab of a client's manual reads the brand, upstream ships « Frappe Wiki » |
 | `frontend/src/stores/space.js` | present | `publicInfo\.value\?\.data\?\.tree` | 2026-12-11: a reader's tree comes with the public space (no editor resource, no permission error for a visitor) |
 | `package.json` | present | `"build": "if \[ -d 'wiki/public/frontend/assets' \]` | 2026-12-11: commit-the-build, an instance never rebuilds the SPA (4 GB of RAM) |
+
+### Features of ours a merge must not take away
+
+Written on 2026-12-31. The 3.0.0, 3.3.0 and 3.4.0 merges had taken away or weakened six features our authors used: upstream rewrote
+the screens that held them, its version of the file came in whole, and nothing conflicted. Someone missed one of them in December.
+They are back, and every visible feature of ours has its row here, so that the push of a merge turns red (job `contracts` of
+`fork-markers.yml`). **Red: put the feature back in the screens upstream has now**, with its `//// Neoffice` mark; the code of
+before the merge says what it did. A row changes only when the feature moved, and goes only when it was dropped on purpose, with
+the reason in the commit. **A new visible feature gets its row in the commit that builds it.** The name in front of the reason is
+the one the marks in the code give.
+
+| Contract | Rule | Pattern | Why |
+| --- | --- | --- | --- |
+| `wiki/api/text_search.py` | present | `def search_text\(` | editor-text-search (4e95c05b): The editor finds a page by the words of its text, with the sentence around them: in the list of pages and in the palette. Upstream's two searches read titles and addresses only. An author looks for a sentence. Lost with the 3.0.0 merge, put back on 2026-12-31. |
+| `wiki/api/text_search.py` | present | `def excerpt_around\(` | editor-text-search: see above |
+| `frontend/src/components/WikiDocumentList.vue` | present | `<TextSearchResults` | editor-text-search: see above |
+| `frontend/src/components/WikiDocumentList.vue` | present | `useTextSearch\(` | editor-text-search: see above |
+| `frontend/src/components/CommandPalette.vue` | present | `useTextSearch\(query\)` | editor-text-search: see above |
+| `frontend/src/lib/commandPalette.js` | present | `id: 'texts'` | editor-text-search: see above |
+| `wiki/templates/wiki/layout.html` | present | `window\.matchMedia\('\(prefers-color-scheme: dark\)'\)\.matches \? 'dark' : 'light'` | reader-follows-system-theme (e6f5e334): A reader who never chose light or dark gets what their computer shows, and an open page follows it. Upstream shows everybody the light theme. Lost with the 3.0.0 merge, put back on 2026-12-31. |
+| `wiki/templates/wiki/includes/sidebar.html` | present | `window\.matchMedia\('\(prefers-color-scheme: dark\)'\)\.addEventListener\(` | reader-follows-system-theme: see above |
+| `frontend/src/components/NeoCockpitWikiSidebar.vue` | present | `Search the wiki` | menu-search-new-space-pins (ADR-015): Our left menu offers the search, « New Space » and the pinned spaces; a space is pinned from the list of spaces. Our menu replaces upstream's LibrarySidebar.vue, which holds them. What a merge adds to that file has to be offered in ours too. |
+| `frontend/src/components/NeoCockpitWikiSidebar.vue` | present | `New Space` | menu-search-new-space-pins: see above |
+| `frontend/src/components/NeoCockpitWikiSidebar.vue` | present | `Pinned` | menu-search-new-space-pins: see above |
+| `frontend/src/components/NeoCockpitWikiSidebar.vue` | present | `openWikiSettings\(` | menu-search-new-space-pins: see above |
+| `frontend/src/pages/AllSpaces.vue` | present | `togglePin\(` | menu-search-new-space-pins: see above |
+| `frontend/src/pages/AllSpaces.vue` | present | `data-testid="pin-space"` | menu-search-new-space-pins: see above |
+| `frontend/src/components/tiptap-extensions/ImageNodeView.vue` | present | `data-testid="image-size-bar"` | image-size-buttons (e5c5ae93): S, M, L, XL, 100% and a width in pixels under a selected image of the editor. The captures of a page need the same width; upstream leaves a corner to drag. Lost with the 3.4.0 merge, put back on 2026-12-31. |
+| `frontend/src/components/tiptap-extensions/ImageNodeView.vue` | present | `setTypedWidth` | image-size-buttons: see above |
+| `frontend/src/components/tiptap-extensions/ImageNodeView.vue` | present | `value: 320` | image-size-buttons: see above |
+| `frontend/src/components/tiptap-extensions/ImageNodeView.vue` | present | `value: 960` | image-size-buttons: see above |
+| `wiki/templates/wiki/document.html` | present | `x-teleport="#neo-page-actions-bar"` | page-actions-in-top-bar (0d1aac9d): Edit, Copy, PDF and the « ⋯ » menu stay in the reader's top bar from 1024px up. In upstream's title row they leave the screen with the title. Asked for in October 2026, lost with the 3.4.0 merge, put back on 2026-12-31. |
+| `wiki/templates/wiki/document.html` | present | `data-testid="page-pdf"` | page-actions-in-top-bar: see above |
+| `wiki/templates/wiki/includes/header.html` | present | `id="neo-page-actions-bar"` | page-actions-in-top-bar: see above |
+| `wiki/public/css/neoffice-wiki.css` | present | `\.neo-page-eyebrow` | page-actions-in-top-bar: see above |
+| `frontend/src/components/PublishPagesDialog.vue` | present | `keysToChange\(` | publish-several-pages (2835dcf4): Every page of a space with its state, ticked and published or unpublished together. Upstream publishes one page at a time, from its own menu. Our wiki v2 did it in bulk; built again for v3 on 2026-12-31. |
+| `frontend/src/components/PublishPagesDialog.vue` | present | `requireEditing\(` | publish-several-pages: see above |
+| `frontend/src/components/WikiDocumentList.vue` | present | `<PublishPagesDialog` | publish-several-pages: see above |
+| `frontend/src/components/WikiTree.vue` | present | `'publish-several'` | publish-several-pages: see above |
+| `wiki/wiki/doctype/wiki_space/wiki_space.py` | present | `def sync_public_read_with_guest_role\(` | guest-row-and-checkbox-agree (2026-12-31): Taking the Guest role out in the app's Access panel closes the space to visitors; adding it opens it. The checkbox « public_read » is ours and the panel, upstream's, does not know it: until 2026-12-31 it put the row straight back. |
+| `wiki/wiki/doctype/wiki_space/wiki_space.py` | present | `had_guest` | guest-row-and-checkbox-agree: see above |
+| `wiki/frappe_wiki/doctype/wiki_change_request/draft_preview.py` | present | `wiki-preview` | draft-preview (778d98dc): The « Preview » button of the editor: a draft drawn by the reader itself, for who may edit it. Upstream has no way to see a page before it is published. Our v2 had one. |
+| `frontend/src/lib/draftPreview.js` | present | `export function draftPreviewUrl\(` | draft-preview: see above |
+| `wiki/templates/wiki/includes/draft_preview_bar.html` | present | `neo-draft-preview` | draft-preview: see above |
+| `frontend/src/router.js` | present | `WikiPrettyPath` | pretty-addresses (v3): /wiki/<space>/<page> opens the right page of the app. Addresses given before v3 are in mails and in the help of the ERP. |
+| `frontend/src/composables/useSpaceSwitcher.js` | present | `export function useSpaceSwitcher\(` | space-switcher-in-editor (v3): The name of the space is a menu of the other spaces. Upstream only has an arrow back to the list. |
+| `frontend/src/components/SpaceTreePanel.vue` | present | `switcherOptions` | space-switcher-in-editor: see above |
+| `frontend/src/components/WikiDocumentPanel.vue` | present | `downloadPdf` | pdf-from-the-editor (v3): The PDF of a page from the editor, made by Chrome. wkhtmltopdf breaks our tables and captures. |
+| `wiki/frappe_wiki/doctype/wiki_document/wiki_document.py` | present | `pdf_generator="chrome"` | pdf-from-the-editor: see above |
+| `frontend/src/layouts/MainLayout.vue` | present | `NeoCockpitWikiSidebar` | neoffice-menu (ADR-015): The Neoffice menu around the app, upstream's own as the fallback. The same navigation on every Neoffice screen. |
+| `wiki/www/wiki_app.py` | present | `_reader_url_for_app_path` | readers-kept-out-of-the-app (v3): A reader who opens an address of the app is sent to the public page. The app is an authoring screen. |
+| `wiki/permissions.py` | present | `enable_public_wiki` | public-access-switches (v3): One switch for the site and one for each space decide who reads without an account. Upstream hides it in a Guest row of the roles table. |
+| `wiki/wiki/doctype/wiki_settings/wiki_settings.json` | present | `enable_public_wiki` | public-access-switches: see above |
+| `wiki/wiki/doctype/wiki_space/wiki_space.json` | present | `public_read` | public-access-switches: see above |
+| `wiki/frappe_wiki/doctype/wiki_document/wiki_document.py` | present | `is_wiki_author` | edit-pencil-for-authors (v3): Only an author sees the pencil of a page, and the wiki's tile among the apps. Upstream shows them to every account. |
+| `wiki/utils.py` | present | `check_app_permission` | edit-pencil-for-authors: see above |
+| `wiki/templates/wiki/layout.html` | present | `neoffice-wiki\.css` | wide-article (0d1aac9d): The article is wider than upstream's, its captures and tables too. A manual made of screen captures cannot be read at 613px. |
+| `wiki/templates/wiki/document.html` | present | `neo-wiki-article` | wide-article: see above |
+| `wiki/public/css/neoffice-wiki.css` | present | `\.neo-wiki-article` | wide-article: see above |
+| `wiki/public/css/neoffice-wiki.css` | present | `img-xs` | image-classes (#1085): img-xs to img-full, captures of windows at 70%, a list beside its capture. The pages of the manual are written with them. |
+| `wiki/public/css/neoffice-wiki.css` | present | `img-full` | image-classes: see above |
+| `wiki/public/css/neoffice-wiki.css` | present | `neo-side` | image-classes: see above |
+| `wiki/public/js/neoffice-images.js` | present | `neo-side` | image-classes: see above |
+| `frontend/src/components/tiptap-extensions/image-markdown.js` | present | `renderImageTag` | image-classes: see above |
+| `wiki/templates/wiki/layout.html` | present | `video-viewer` | clips-in-a-large-window (v3): A film takes the width of the text and opens large on a click. A film of a whole screen is not readable at the width of a column. |
+| `wiki/templates/wiki/layout.html` | present | `neoffice-video\.js` | clips-in-a-large-window: see above |
+| `wiki/public/js/neoffice-video.js` | present | `video-viewer` | clips-in-a-large-window: see above |
+| `wiki/templates/wiki/includes/sidebar.html` | present | `--neo-sidebar-w` | sidebar-dragged-wider (v3): The list of pages can be dragged wider, and the width is remembered. Our titles are sentences. |
+| `wiki/templates/wiki/includes/mobile_header.html` | present | `On this page` | phone-sheet-two-tabs (v3): On a phone the menu has two tabs, Pages and On this page. The table of contents could not be reached on a phone. |
+| `wiki/templates/wiki/document.html` | present | `neoffice_icon\.png` | neoffice-brand (#1316): Neoffice's icon and name on the browser tab. The public manual is read by every customer. |
+| `wiki/frappe_wiki/doctype/wiki_document/wiki_sqlite_search.py` | present | `_get_title_boost` | manual-search-ranking (2026-10-04): The search puts the page that answers first: words that say nothing are ignored, « avoir » finds « note de crédit ». Upstream's ranking put it far down. |
+| `wiki/frappe_wiki/doctype/wiki_document/wiki_sqlite_search.py` | present | `_variants` | manual-search-ranking: see above |
+| `wiki/frappe_wiki/doctype/wiki_document/wiki_sqlite_search.py` | present | `SYNONYMS` | manual-search-ranking: see above |
+| `frontend/src/lib/uiLocale.js` | present | `export function applyUiLocale\(` | dates-in-the-authors-language (v3): The dates of the app follow the language of the account. They were in English for everybody. |
+| `wiki/locale/fr.po` | present | `msgid "Search the wiki"` | french-catalogue (v3): The app and the reader in French. Our authors and our customers read French. |
+| `wiki/locale/fr.po` | present | `msgid "In the text"` | french-catalogue: see above |
+| `wiki/locale/fr.po` | present | `msgid "Publish or unpublish several pages"` | french-catalogue: see above |

@@ -162,3 +162,29 @@ test('matches only the theme named in the query', () => {
 		['actions', ['Theme: Dark']],
 	]);
 });
+
+//// Neoffice — added, down to the end: the pages found by the words of their text.
+const texts = [
+	{ key: 'text:3', pageKey: 'page:3', label: 'Onboarding' },
+	{ key: 'text:7', pageKey: 'page:7', label: 'Credit notes' },
+];
+
+test('lists the pages found by their text last, in the order of the server', () => {
+	assert.deepEqual(labels(build('zzz', { texts })), [
+		['texts', ['Onboarding', 'Credit notes']],
+	]);
+});
+
+test('does not list twice a page already found by its address', () => {
+	assert.deepEqual(labels(build('howto', { texts })), [
+		['pages', ['Onboarding']],
+		['texts', ['Credit notes']],
+	]);
+});
+
+test('shows no text results before anything is typed', () => {
+	assert.equal(
+		build('', { texts }).find((group) => group.id === 'texts'),
+		undefined,
+	);
+});

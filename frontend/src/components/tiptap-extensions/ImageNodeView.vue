@@ -1,7 +1,8 @@
 <template>
     <NodeViewWrapper class="wiki-image-wrapper my-2">
+        <!-- //// Neoffice — `relative` added: the size bar at the foot of this block hangs under the image. -->
         <div
-            class="max-w-full"
+            class="relative max-w-full"
             :class="alignClass"
             :style="{ width: frameWidth ? `${frameWidth}px` : 'fit-content' }"
         >
@@ -89,6 +90,43 @@
             >
                 {{ node.attrs.caption }}
             </div>
+            <!-- //// Neoffice — added block: one click for a usual width, or a width typed in pixels, so that the captures of a
+                 page all have the same one. Our editor had it (e5c5ae93); 3.4.0 only leaves a corner to drag, which never
+                 gives the same width twice. contract `image-size-buttons` of NEOFFICE_FORK_MARKERS.md. -->
+            <div
+                v-if="isEditable && hasFile && selected && !dragWidth"
+                class="absolute top-full z-30 mt-1.5 flex w-max items-center gap-0.5 rounded-6 border border-outline-gray-2 bg-surface-elevation-2 p-1 shadow-lg"
+                :class="sizeBarClass"
+                role="group"
+                :aria-label="__('Image width')"
+                data-testid="image-size-bar"
+            >
+                <button
+                    v-for="option in sizeOptions"
+                    :key="option.label"
+                    type="button"
+                    class="h-7 min-w-7 rounded-4 px-1.5 text-sm text-ink-gray-7 hover:bg-surface-gray-2"
+                    :class="{ 'bg-surface-gray-3 text-ink-gray-9': option.value === currentSize }"
+                    :aria-pressed="option.value === currentSize"
+                    :title="option.title"
+                    @click.stop="props.updateAttributes(sizedWidth(option.value))"
+                >
+                    {{ option.label }}
+                </button>
+                <span class="mx-1 h-4 border-s border-outline-gray-2" aria-hidden="true" />
+                <input
+                    type="number"
+                    class="h-7 w-16 rounded-4 border border-outline-gray-2 bg-surface-base px-1.5 text-end text-sm text-ink-gray-8 focus:ring-0"
+                    :value="node.attrs.width || ''"
+                    :min="MIN_TYPED_WIDTH"
+                    :max="MAX_TYPED_WIDTH"
+                    :placeholder="__('px')"
+                    :aria-label="__('Width in pixels')"
+                    @change="setTypedWidth"
+                    @keydown.enter.prevent="$event.target.blur()"
+                    @click.stop
+                />
+            </div>
         </div>
     </NodeViewWrapper>
 </template>
@@ -105,6 +143,9 @@ import { withoutImageSizeClass } from './image-markdown.js';
 const CHROME_BUTTON =
 	'flex size-7 items-center justify-center rounded-4 bg-black-overlay-300 text-white transition-colors hover:bg-black-overlay-400 active:bg-black-overlay-500 data-[state=open]:bg-black-overlay-500';
 const MIN_WIDTH = 50;
+//// Neoffice — added: the bounds of the width typed in the size bar.
+const MIN_TYPED_WIDTH = 100;
+const MAX_TYPED_WIDTH = 2000;
 
 const props = defineProps({
 	node: {
@@ -349,6 +390,44 @@ function sizedWidth(width) {
 		width,
 		className: withoutImageSizeClass(props.node.attrs.className),
 	};
+}
+
+//// Neoffice — added, down to the watch below: the size bar (contract `image-size-buttons`). The widths are the ones our
+//// editor offered, so pages written with them keep matching a button.
+const sizeOptions = [
+	{ label: 'S', value: 320 },
+	{ label: 'M', value: 480 },
+	{ label: 'L', value: 720 },
+	{ label: 'XL', value: 960 },
+	{ label: '100%', value: null },
+].map((option) => ({
+	...option,
+	title: option.value
+		? __('{0} pixels wide', [option.value])
+		: __('The whole width of the page'),
+}));
+
+// An image sized by a class of its own (img-md…) matches no button.
+const currentSize = computed(() => {
+	const { width, className } = props.node.attrs;
+	const sizedByClass =
+		(className || '') !== (withoutImageSizeClass(className) || '');
+	return sizedByClass && !width ? undefined : width ? Number(width) : null;
+});
+
+const sizeBarClass = computed(
+	() =>
+		({ left: 'start-0', right: 'end-0' })[props.node.attrs.align] ||
+		'left-1/2 -translate-x-1/2',
+);
+
+function setTypedWidth(event) {
+	const typed = Number.parseInt(event.target.value, 10);
+	const width = Number.isNaN(typed)
+		? null
+		: Math.min(Math.max(typed, MIN_TYPED_WIDTH), MAX_TYPED_WIDTH);
+	event.target.value = width ?? '';
+	props.updateAttributes(sizedWidth(width));
 }
 
 // Watch for external changes to caption attribute

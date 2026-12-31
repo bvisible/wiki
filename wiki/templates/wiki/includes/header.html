@@ -98,6 +98,9 @@
             {% endif %}
         {% endfor %}
 
+        {# //// Neoffice — added: where document.html puts the page actions (Edit, Copy, PDF, « ⋯ ») from 1024px up. contract //// `page-actions-in-top-bar` of NEOFFICE_FORK_MARKERS.md. Empty on a page that is not a document. #}
+        <div id="neo-page-actions-bar"></div>
+
         {# Theme toggle — ghost icon button (sun when dark / moon-star when light) #}
         <button @click="$store.theme.toggle()"
                 aria-label="{{ _("Toggle theme") }}"

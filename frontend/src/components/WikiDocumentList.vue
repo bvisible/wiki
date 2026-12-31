@@ -2,12 +2,13 @@
 	<div ref="rootEl" class="flex h-full min-h-0 flex-col">
 		<!-- Search sits above the scroller, so it stays put while results move. -->
 		<div v-if="hasPages" class="shrink-0 px-2 pb-2">
+			<!-- //// Neoffice — the box searches the text too (TextSearchResults below), so it says so; upstream: « Search pages... ». -->
 			<TextInput
 				v-model="searchQuery"
 				class="w-full"
 				size="sm"
 				type="text"
-				:placeholder="__('Search pages...')"
+				:placeholder="__('Title or text of a page...')"
 				@keydown.esc="searchQuery = ''"
 			>
 				<template #prefix>
@@ -28,7 +29,8 @@
 				v-if="isSearching && !hasResults"
 				class="px-1.5 py-3 text-sm text-ink-gray-5"
 			>
-				{{ __('No pages match "{0}"', [searchQuery]) }}
+				<!-- //// Neoffice — titles only: the pages found by their text come right below (upstream: « No pages match »). -->
+				{{ __('No title matches "{0}"', [searchQuery]) }}
 			</p>
 
 			<div
@@ -48,6 +50,7 @@
 
 			<!-- Searching swaps the tree for the ranked flat list; the rows are
 			     the same component, so selection, badges and row actions hold. -->
+			<!-- //// Neoffice — @publish-several added on the tree: a group's menu opens the bulk publishing (upstream has no such event). -->
 			<WikiTree
 				v-else
 				:tree="tree"
@@ -66,7 +69,17 @@
 				@external-link="openExternalLinkDialog"
 				@edit-external-link="openEditExternalLinkDialog"
 				@reveal-group="revealGroup"
+				@publish-several="openPublishDialog"
 				@drag-state-change="handleDragStateChange"
+			/>
+			<!-- //// Neoffice — added block: the pages found by their text (contract `editor-text-search` of NEOFFICE_FORK_MARKERS.md; the 3.0.0 merge had dropped it). -->
+			<TextSearchResults
+				v-if="showTextResults"
+				:results="textOnlyResults"
+				:loading="textLoading"
+				:query="searchQuery"
+				:space-id="spaceId"
+				:selected-page-id="selectedPageId"
 			/>
 		</ScrollArea>
 
@@ -103,6 +116,14 @@
 				</Button>
 			</Dropdown>
 		</div>
+
+		<!-- //// Neoffice — added: contract `publish-several-pages` of NEOFFICE_FORK_MARKERS.md. -->
+		<PublishPagesDialog
+			v-if="!readonly"
+			v-model:open="showPublishDialog"
+			:tree="tree"
+			:parent-key="publishParentKey"
+		/>
 
 		<Dialog v-model:open="showCreateDialog">
 			<template #title>
@@ -248,8 +269,10 @@
 <script setup>
 import { useNewPageRequest } from '@/composables/useNewPageRequest';
 import { useStartEditing } from '@/composables/useStartEditing';
+import { useTextSearch } from '@/composables/useTextSearch'; //// Neoffice — added: the search in the text
 import { useTreeDialogs } from '@/composables/useTreeDialogs';
 import { useTreeSearch } from '@/composables/useTreeSearch';
+import { MIN_TEXT_QUERY } from '@/lib/textSearch'; //// Neoffice — added: the search in the text
 import { useDraftWorkspaceStore } from '@/stores/draftWorkspace';
 import { useSpaceStore } from '@/stores/space';
 import { useStorage } from '@vueuse/core';
@@ -262,7 +285,9 @@ import {
 	Tooltip,
 } from 'frappe-ui';
 import { computed, nextTick, onBeforeUnmount, ref, toRef, watch } from 'vue';
+import PublishPagesDialog from './PublishPagesDialog.vue'; //// Neoffice — added: the bulk publishing
 import SpaceIcon from './SpaceIcon.vue';
+import TextSearchResults from './TextSearchResults.vue'; //// Neoffice — added: the search in the text
 import WikiTree from './WikiTree.vue';
 
 const props = defineProps({
@@ -341,6 +366,32 @@ const {
 	hasResults,
 	scoreMap,
 } = useTreeSearch(toRef(props, 'tree'));
+
+//// Neoffice — added block: a page already found by its title is not listed a second time.
+const { results: textResults, loading: textLoading } = useTextSearch(
+	searchQuery,
+	toRef(props, 'spaceId'),
+);
+const textOnlyResults = computed(() => {
+	const titled = new Set(matches.value.map((record) => record.documentName));
+	return textResults.value.filter((page) => !titled.has(page.name));
+});
+// Nothing to add when every page found by its text is already listed by its title.
+const showTextResults = computed(
+	() =>
+		searchQuery.value.trim().length >= MIN_TEXT_QUERY &&
+		(textLoading.value ||
+			textOnlyResults.value.length > 0 ||
+			!textResults.value.length),
+);
+
+//// Neoffice — added block: publish or unpublish several pages, of the space or of one group.
+const showPublishDialog = ref(false);
+const publishParentKey = ref(null);
+function openPublishDialog(parentKey = null) {
+	publishParentKey.value = parentKey;
+	showPublishDialog.value = true;
+}
 
 // A group in the result list has no children to open in place, so picking one
 // drops the search and opens it where it actually lives.
@@ -454,6 +505,12 @@ const addOptions = [
 		label: __('External Link'),
 		icon: 'lucide-link',
 		onClick: () => openExternalLinkDialog(props.rootNode),
+	},
+	//// Neoffice — added entry (contract `publish-several-pages`).
+	{
+		label: __('Publish or unpublish several pages'),
+		icon: 'lucide-list-checks',
+		onClick: () => openPublishDialog(),
 	},
 ];
 

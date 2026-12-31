@@ -117,6 +117,18 @@
             }
         });
 
+        //// Neoffice — added. Until a reader chooses with the button, an open page follows their computer when it goes from
+        //// light to dark (layout.html does it at the first paint). Contract `reader-follows-system-theme`.
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+            let chosen = null;
+            try {
+                chosen = localStorage.getItem('theme') || localStorage.getItem('wiki-theme');
+            } catch (e) {}
+            if (chosen === 'dark' || chosen === 'light') return;
+            Alpine.store('theme').isDark = event.matches;
+            document.documentElement.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+        });
+
         Alpine.store('sidebar', {
             isCollapsed: Alpine.$persist(false).as('sidebar.isCollapsed'),
             init() {

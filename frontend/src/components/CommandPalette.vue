@@ -93,7 +93,8 @@
 				v-if="!flatItems.length"
 				class="px-2 py-6 text-center text-base text-ink-gray-5"
 			>
-				{{ pages.loading ? __('Searching…') : __('No results') }}
+				<!-- //// Neoffice — textLoading: the search in the text answers a little later than the one by address. -->
+				{{ pages.loading || textLoading ? __('Searching…') : __('No results') }}
 			</p>
 		</div>
 
@@ -145,6 +146,7 @@ import { useNewPageRequest } from '../composables/useNewPageRequest';
 import { useNewSpaceRequest } from '../composables/useNewSpaceRequest';
 import { useRecentPages } from '../composables/useRecentPages';
 import { useSpaceSettings } from '../composables/useSpaceSettings';
+import { useTextSearch } from '../composables/useTextSearch'; //// Neoffice — see textPages below
 import { useTheme } from '../composables/useTheme';
 import { useWikiSettings } from '../composables/useWikiSettings';
 import { MIN_SERVER_QUERY, buildResultGroups } from '../lib/commandPalette';
@@ -202,6 +204,22 @@ const spaces = useList({
 });
 
 const pages = createResource({ url: 'wiki.api.search.search_pages' });
+//// Neoffice — added: the words of the text, in every space (contract `editor-text-search` of NEOFFICE_FORK_MARKERS.md).
+const { results: textPages, loading: textLoading } = useTextSearch(query);
+const textItems = computed(() =>
+	textPages.value.map((page) => ({
+		key: `text:${page.name}`,
+		pageKey: `page:${page.name}`,
+		label: page.title,
+		subtitle: page.excerpt.replace(/<\/?mark>/g, ''),
+		icon: 'lucide-file-text',
+		unpublished: !page.is_published,
+		route: {
+			name: 'SpacePage',
+			params: { spaceId: page.wiki_space, pageId: page.name },
+		},
+	})),
+);
 
 watch(showCommandPalette, (open) => {
 	if (!open) return;
@@ -407,12 +425,15 @@ const groups = computed(() =>
 		jumpTo,
 		spaces: spaceItems.value,
 		pages: pageItems.value,
+		//// Neoffice — texts added here and in the titles below.
+		texts: textItems.value,
 		recent: recentItems.value,
 		actions: actionItems.value,
 		titles: {
 			jump: __('Jump to'),
 			spaces: __('Spaces'),
 			pages: __('Pages'),
+			texts: __('In the text'), //// Neoffice — see texts above
 			recent: __('Recent'),
 			actions: __('Actions'),
 		},

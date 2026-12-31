@@ -697,3 +697,20 @@ body.video-viewer-open {
 		display: none;
 	}
 }
+
+/* ============================================================
+ * 11. The page actions in the top bar (document.html, includes/header.html)
+ *
+ *    From 1024px up the row above the title holds the folder's name alone: without a folder it is an empty line. Client-side
+ *    navigation hides and shows the name, hence a rule rather than a class written by the server.
+ * ============================================================ */
+
+@media (min-width: 1024px) {
+	.neo-page-eyebrow:has(> [data-wiki-folder-eyebrow][hidden]) {
+		display: none;
+	}
+}
+
+.neo-page-action-failed {
+	color: var(--ink-red-6);
+}

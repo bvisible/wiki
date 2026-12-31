@@ -20,7 +20,8 @@ export const MIN_SERVER_QUERY = 2;
  */
 export function buildResultGroups(
 	query,
-	{ jumpTo, spaces, pages, recent, actions, titles },
+	//// Neoffice — `texts` added: pages found by the words of their text (contract `editor-text-search`).
+	{ jumpTo, spaces, pages, texts, recent, actions, titles },
 ) {
 	const q = (query || '').trim();
 	if (!q) {
@@ -52,6 +53,14 @@ export function buildResultGroups(
 					: [],
 		},
 	];
+	//// Neoffice — added: last, and in the server's own order, which ranks the text; a page already found by its address
+	//// is not listed twice.
+	const listed = new Set(groups.at(-1).items.map((item) => item.key));
+	groups.push({
+		id: 'texts',
+		title: titles.texts,
+		items: (texts || []).filter((item) => !listed.has(item.pageKey)),
+	});
 	return groups.filter((group) => group.items.length);
 }
 

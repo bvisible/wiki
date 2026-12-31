@@ -19,6 +19,10 @@
 2. Pour sync: `git fetch upstream && git merge upstream/master`
 <!-- //// Neoffice — renamed from version-15 (fad3645f "docs(rules): this app is worked on in version-16 and tried on Horus"): Frappe 15 is abandoned since 29.12.2026, the work branch is now version-16 -->
 3. Branch de travail: `version-16`
+4. **Une fonction visible à nous a sa ligne** dans « Features of ours a merge must not take away » de
+   `NEOFFICE_FORK_MARKERS.md`, écrite dans le commit qui la crée. Le job `contracts` (chaque push) passe au rouge quand une
+   fusion de l'amont l'enlève : on la **remet** dans l'écran neuf de l'amont, on ne retire pas la ligne. Six fonctions
+   avaient disparu ainsi, sans conflit, avant le 31.12.2026.
 
 ## Build pipeline (commit-the-build)
 

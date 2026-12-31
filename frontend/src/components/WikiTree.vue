@@ -162,6 +162,8 @@ const emit = defineEmits([
 	'edit-external-link',
 	'drag-state-change',
 	'reveal-group',
+	//// Neoffice — added (contract `publish-several-pages` of NEOFFICE_FORK_MARKERS.md).
+	'publish-several',
 ]);
 
 const router = useRouter();
@@ -409,6 +411,12 @@ function getDropdownOptions(node) {
 					label: __('Rename'),
 					icon: 'lucide-edit-2',
 					onClick: () => emit('rename', node),
+				},
+				//// Neoffice — added entry: the pages of this group, published or unpublished together.
+				{
+					label: __('Publish or unpublish several pages'),
+					icon: 'lucide-list-checks',
+					onClick: () => emit('publish-several', node.docKey),
 				},
 			],
 		);

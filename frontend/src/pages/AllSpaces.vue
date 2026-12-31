@@ -155,10 +155,12 @@
 							</ListRow>
 						</template>
 
+						<!-- //// Neoffice — class added: the pin button of a row shows when the row is pointed at. -->
 						<ListRow
 							v-for="space in orderedSpaces"
 							v-else
 							:key="space.name"
+							class="group/space"
 							:route="{ name: 'SpaceDetails', params: { spaceId: space.name } }"
 						>
 							<ListCell>
@@ -174,8 +176,20 @@
 										<span class="truncate text-base text-ink-gray-8">
 											{{ space.space_name || space.name }}
 										</span>
-										<Tooltip v-if="isPinned(space.name)" :text="__('Pinned to top')">
-											<span class="lucide-pin size-3.5 shrink-0 text-ink-gray-5" aria-hidden="true" />
+										<!-- //// Neoffice — a button, where upstream only shows that a space is pinned: pinning was in the context menu
+										     of LibrarySidebar.vue, which our menu replaces (contract `menu-search-new-space-pins`). -->
+										<Tooltip :text="isPinned(space.name) ? __('Unpin from top') : __('Pin to top')">
+											<button
+												type="button"
+												class="flex shrink-0 rounded-4 p-0.5 text-ink-gray-5 hover:bg-surface-gray-3 hover:text-ink-gray-8 focus-visible:opacity-100"
+												:class="isPinned(space.name) ? 'text-ink-gray-8' : 'opacity-0 group-hover/space:opacity-100 max-md:opacity-100'"
+												:aria-label="isPinned(space.name) ? __('Unpin from top') : __('Pin to top')"
+												:aria-pressed="isPinned(space.name)"
+												data-testid="pin-space"
+												@click.stop.prevent="pinSpace(space)"
+											>
+												<span class="lucide-pin size-3.5" aria-hidden="true" />
+											</button>
 										</Tooltip>
 										<Tooltip v-if="space.git_synced" :text="__('Synced from GitHub')">
 											<span class="lucide-folder-git-2 size-3.5 shrink-0 text-ink-gray-4" aria-hidden="true" />
@@ -294,6 +308,8 @@ import {
 	TextInput,
 	Tooltip,
 	dayjsLocal,
+	//// Neoffice — toast added, for the pin button of each row.
+	toast,
 	usePageMeta,
 } from 'frappe-ui';
 import {
@@ -339,6 +355,8 @@ const {
 	isEmptyWiki,
 	restrictedSpaces,
 	isPinned,
+	//// Neoffice — togglePin added, for the pin button of each row.
+	togglePin,
 } = useSpaceLibrary({
 	withStats: true,
 	initialPublishState: lastPublishState.value,
@@ -346,6 +364,15 @@ const {
 watch(publishState, (value) => {
 	lastPublishState.value = value;
 });
+
+//// Neoffice — added, as LibrarySidebar.vue does it.
+function pinSpace(space) {
+	const label = space.space_name || space.name;
+	const pinned = togglePin(space.name);
+	toast.success(
+		pinned ? __('{0} pinned', [label]) : __('{0} unpinned', [label]),
+	);
+}
 
 const publishOptions = [
 	{ label: __('All'), value: 'all' },

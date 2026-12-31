@@ -58,12 +58,12 @@
             try {
                 stored = localStorage.getItem('theme') || localStorage.getItem('wiki-theme');
             } catch(e) {}
+            //// Neoffice — a reader who never chose gets what their computer shows, as our reader did until the 3.0.0
+            //// merge (useTheme.js, e6f5e334); upstream defaults to light. The choice made with the button still wins, and
+            //// the store in includes/sidebar.html follows the computer while the page is open. contract //// `reader-follows-system-theme` of NEOFFICE_FORK_MARKERS.md.
             const theme = stored === 'dark' || stored === 'light'
                 ? stored
-                : stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches
-                    ? 'dark'
-                    // Default to light theme if no preference is stored
-                    : 'light';
+                : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', theme);
 
             // Read sidebar collapsed state to prevent layout shift
