@@ -1372,6 +1372,7 @@ def get_page_html(name: str) -> dict:
 	}
 
 
+# //// Neoffice — permission-check: ok get_navigation_data() refuses who may not read, for a live page and for a draft
 @frappe.whitelist(allow_guest=True)  # nosemgrep: guest-whitelisted-method
 def get_page_data(route: str) -> dict:
 	"""Page data for client-side navigation between pages of an already rendered space."""

@@ -49,10 +49,11 @@ function navigate(r) {
 
 const contextNav = computed(() => {
 	const items = [];
-	// The Overview (page-view analytics, 3.3.0) is the managers' landing page.
+	// The Overview (page-view analytics, 3.3.0) is the managers' landing page. Named for what it holds: in French
+	// « Overview » and « Preview » are the same word, « Aperçu », and the Preview button of a draft is on the same screen.
 	if (userStore.isWikiManager) {
 		items.push({
-			label: __("Overview"),
+			label: __("Analytics"),
 			icon: "lucide-layout-grid",
 			to: { name: "Overview" },
 		});

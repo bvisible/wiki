@@ -1,7 +1,8 @@
 <template>
 	<div class="flex h-full flex-col" data-testid="overview-dashboard">
 		<PageHeader>
-			<h2 class="text-lg-semibold text-ink-gray-9">{{ __('Overview') }}</h2>
+			<!-- //// Neoffice — was « Overview »: in French the same word as the « Preview » of a draft (NeoCockpitWikiSidebar.vue). -->
+			<h2 class="text-lg-semibold text-ink-gray-9">{{ __('Analytics') }}</h2>
 			<TabButtons
 				v-model="preset"
 				:options="rangeOptions"
@@ -323,5 +324,5 @@ function DeltaText({ delta }) {
 }
 DeltaText.props = ['delta'];
 
-usePageMeta(() => ({ title: `${__('Overview')} | Frappe Wiki` }));
+usePageMeta(() => ({ title: `${__('Analytics')} | Frappe Wiki` })); //// Neoffice — was « Overview », see the heading.
 </script>

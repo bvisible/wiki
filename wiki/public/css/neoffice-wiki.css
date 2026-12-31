@@ -617,39 +617,36 @@ body.video-viewer-open {
 
 /* ============================================================
  * 10. The strip of a draft's preview (includes/draft_preview_bar.html)
- *     Over the page, never in its flow: the page keeps the layout a client will get.
+ *     At the foot of the menu on a computer, beside the Menu button on a phone: never over the page, whose films
+ *     keep their controls, and never in its flow, so the page keeps the layout a client will get.
  * ============================================================ */
 
 .neo-draft-preview {
 	position: fixed;
 	z-index: 30;
 	bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-	left: 50%;
-	transform: translateX(-50%);
+	left: calc(1rem + env(safe-area-inset-left, 0px));
 	display: flex;
 	align-items: center;
-	gap: 1rem;
-	max-width: min(56rem, calc(100vw - 2rem));
-	padding: 0.625rem 0.625rem 0.625rem 1rem;
+	gap: 0.75rem;
+	padding: 0.75rem;
 	border-radius: 0.75rem;
 	background: var(--ink-gray-9);
 	color: var(--surface-base);
 	font-size: 0.875rem;
-	line-height: 1.35;
+	line-height: 1.4;
 	box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
 }
 
 .neo-draft-preview-text {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0 0.625rem;
+	flex-direction: column;
+	gap: 0.125rem;
 	min-width: 0;
 }
 
 .neo-draft-preview-title {
 	overflow: hidden;
-	max-width: 22rem;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -661,6 +658,7 @@ body.video-viewer-open {
 	background: var(--surface-base);
 	color: var(--ink-gray-9);
 	font-weight: 500;
+	text-align: center;
 }
 
 .neo-draft-preview a:focus-visible {
@@ -668,19 +666,25 @@ body.video-viewer-open {
 	outline-offset: 2px;
 }
 
-/* the last lines of the page stay readable above the strip */
 @media (min-width: 1024px) {
-	body:has(.neo-draft-preview) .neo-wiki-article {
-		padding-bottom: 5rem;
+	/* the menu is as wide as its reader dragged it */
+	.neo-draft-preview {
+		flex-direction: column;
+		align-items: stretch;
+		width: calc(min(var(--neo-sidebar-w, 18rem), 20rem) - 2rem);
+	}
+
+	/* the last pages of the menu scroll clear of the strip */
+	body:has(.neo-draft-preview) .wiki-sidebar nav {
+		padding-bottom: 11rem;
 	}
 }
 
 @media (max-width: 1023px) {
 	/* the round Menu button keeps the right corner */
 	.neo-draft-preview {
-		left: calc(1rem + env(safe-area-inset-left, 0px));
-		transform: none;
 		max-width: calc(100vw - 9rem);
+		padding: 0.625rem 0.625rem 0.625rem 1rem;
 	}
 
 	.neo-draft-preview-text > :not(strong) {
