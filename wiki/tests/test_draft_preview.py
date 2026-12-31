@@ -199,6 +199,49 @@ class TestDraftPreview(WikiFixtureMixin, WikiTestCase):
 			target(f"?page={self.folder.doc_key}").endswith("/" + self._preview(self.invoice.route))
 		)
 
+	def test_the_preview_opens_on_the_chapter_the_draft_changes_most(self):
+		sales = make_document(self.space.root_group, title="Sales", is_group=1, sort_order=-1)
+		customer = make_document(sales.name, title="Create a customer", content="Live.", sort_order=0)
+		frappe.db.commit()  # nosemgrep: frappe-manual-commit
+		self.draft = create_change_request(self.space.name, "The workshop, and one film")
+		update_cr_page(self.draft.name, customer.doc_key, {"content": "One film replaced."})
+
+		self.assertEqual(DraftPreview(self.draft.name).entry_route(), self._preview(customer.route))
+		update_cr_page(self.draft.name, self.tyres.doc_key, {"content": "Tyres, drafted."})
+		self.assertEqual(DraftPreview(self.draft.name).entry_route(), self._preview(customer.route))
+		self._new_page()
+		self.assertEqual(DraftPreview(self.draft.name).entry_route(), self._preview(self.tyres.route))
+
+	def test_a_dot_marks_the_drafts_pages_and_the_folders_that_hold_them(self):
+		quiet = make_document(self.space.root_group, title="Untouched", is_group=1, sort_order=5)
+		make_document(quiet.name, title="Left alone", sort_order=0)
+		frappe.db.commit()  # nosemgrep: frappe-manual-commit
+		self.draft = create_change_request(self.space.name, "Dots")
+		update_cr_page(self.draft.name, self.invoice.doc_key, {"content": "The drafted text."})
+		page = self._new_page()
+
+		preview = DraftPreview(self.draft.name)
+		marks = {
+			node["title"]: node["changed"] for group in preview.tree for node in (group, *group["children"])
+		}
+		html = self._html(self.invoice.route)
+
+		self.assertEqual(
+			marks,
+			{
+				"Workshop": "inside",
+				"Invoice a repair": "self",
+				"Tyre storage": None,
+				page["title"]: "self",
+				"Untouched": None,
+				"Left alone": None,
+			},
+		)
+		self.assertEqual(html.count('data-neo-changed="self"'), 2)
+		self.assertEqual(html.count('data-neo-changed="inside"'), 1)
+		self.assertIn("marks the pages of this draft: 2", html)
+		self.assertNotIn("data-neo-changed", self._open(self.invoice.route).get_data(as_text=True))
+
 	def test_an_old_preview_link_leads_to_the_live_page_once_merged(self):
 		page = self._new_page()
 		submit_change_request(self.draft.name)

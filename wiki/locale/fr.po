@@ -5999,3 +5999,7 @@ msgstr "{0} pages seront dépubliées"
 msgctxt "change request"
 msgid "Submit"
 msgstr "Soumettre"
+
+#: wiki/templates/wiki/includes/draft_preview_bar.html
+msgid "A dot in the menu marks the pages of this draft: {0}"
+msgstr "Un point dans le menu marque les pages de ce brouillon : {0}"

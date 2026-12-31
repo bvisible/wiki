@@ -5233,3 +5233,7 @@ msgstr ""
 msgctxt "change request"
 msgid "Submit"
 msgstr ""
+
+#: wiki/templates/wiki/includes/draft_preview_bar.html
+msgid "A dot in the menu marks the pages of this draft: {0}"
+msgstr ""

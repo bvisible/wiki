@@ -1,3 +1,9 @@
+{# //// Neoffice — `data-neo-changed` added on a row: in the preview of a draft (draft_preview.py) a dot marks what the draft
+   //// changes (neoffice-wiki.css, section 10). The live reader has no such key and draws upstream's row.
+   //// contract `draft-preview` of NEOFFICE_FORK_MARKERS.md. #}
+{% macro neo_changed(node) -%}
+    {% if node.changed %} data-neo-changed="{{ node.changed }}"{% endif %}
+{%- endmacro %}
 {% macro render_wiki_tree(nodes, current_route='', expanded_nodes=set(), list_class='wiki-tree') -%}
     {%- if nodes -%}
         <ul class="{{ list_class }}">
@@ -5,13 +11,13 @@
                 <li class="wiki-item">
                     {%- if node.is_group -%}
                         <details data-node-id="{{ node.name }}"{% if node.name in expanded_nodes %} open{% endif %}>
-                            <summary class="wiki-row" title="{{ node.title | e }}">{{ node.title | e }}</summary>
+                            {#- //// Neoffice — neo_changed(node) added, see above. #}<summary class="wiki-row" title="{{ node.title | e }}"{{ neo_changed(node) }}>{{ node.title | e }}</summary>
                             {{- render_wiki_tree(node.children, current_route, expanded_nodes, 'wiki-children') -}}
                         </details>
                     {%- elif node.is_external_link -%}
                         <a class="wiki-row wiki-link wiki-external-link" href="{{ node.external_url | e }}" target="_blank" rel="noopener noreferrer" title="{{ node.title | e }}"><span>{{ node.title | e }}</span></a>
                     {%- else -%}
-                        <a class="wiki-row wiki-link" href="/{{ node.route | e }}" title="{{ node.title | e }}"{% if node.route == current_route %} aria-current="page"{% endif %}>{{ node.title | e }}</a>
+                        <a class="wiki-row wiki-link" href="/{{ node.route | e }}" title="{{ node.title | e }}"{% if node.route == current_route %} aria-current="page"{% endif %}{{ neo_changed(node) }}>{#- //// Neoffice — neo_changed(node) added, see above. -#}{{ node.title | e }}</a>
                     {%- endif -%}
                 </li>
             {%- endfor -%}

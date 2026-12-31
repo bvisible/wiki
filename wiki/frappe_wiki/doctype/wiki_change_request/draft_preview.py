@@ -183,6 +183,7 @@ class DraftPreview:
 			for item in sorted(siblings, key=lambda i: (i.get("order_index") or 0, i.get("title") or "")):
 				if item["doc_key"] in hidden:
 					continue
+				inside = children(item["doc_key"]) if item.get("is_group") else []
 				node = {
 					"name": item["doc_key"],
 					"title": item.get("title"),
@@ -190,7 +191,8 @@ class DraftPreview:
 					"route": self.prefix + (item.get("route") or ""),
 					"is_external_link": item.get("is_external_link"),
 					"external_url": item.get("external_url"),
-					"children": children(item["doc_key"]) if item.get("is_group") else [],
+					"children": inside,
+					"changed": self._mark(item, inside),
 				}
 				if node["children"] or (item.get("is_published") and not item.get("is_group")):
 					nodes.append(node)
@@ -198,8 +200,19 @@ class DraftPreview:
 
 		return children(self.root_key)
 
+	def _mark(self, item: dict[str, Any], inside: list[dict[str, Any]]) -> str | None:
+		"""The dot of the menu: « self » on what the draft changes, « inside » on a folder that holds such a page."""
+		if item["doc_key"] in self.changed_keys and not item.get("is_external_link"):
+			return "self"
+		return "inside" if any(node["changed"] for node in inside) else None
+
+	def _changed_pages(self, nodes: list[dict[str, Any] | None]) -> list[dict[str, Any]]:
+		return [page for page in _pages_in_order(nodes) if page["changed"]]
+
 	def entry_route(self, doc_key: str | None = None) -> str:
-		"""Where the preview opens: the page asked for, a group's first page, else the first changed page."""
+		"""Where the preview opens: the page asked for, a group's first page, else the first changed page of the
+		chapter the draft changes most. One film replaced in an earlier chapter opened a draft of ten pages on
+		that film's page, and its reader looked for the draft (2026-12-31)."""
 		if doc_key:
 			item = self.items.get(doc_key)
 			if not item:
@@ -207,14 +220,13 @@ class DraftPreview:
 			if item.get("route") in self.pages_by_route and not item.get("is_group"):
 				return self.prefix + item["route"]
 
-		pages = list(_pages_in_order(self.tree))
-		inside = (
-			{node["name"] for node in _pages_in_order([_find_node(self.tree, doc_key)])} if doc_key else set()
+		group = _find_node(self.tree, doc_key) if doc_key else None
+		chapter = max(self.tree, key=lambda node: len(self._changed_pages([node])), default=None)
+		pages = (
+			list(_pages_in_order([group]))
+			or self._changed_pages([chapter])
+			or list(_pages_in_order(self.tree))
 		)
-		for wanted in (inside, self.changed_keys):
-			for page in pages:
-				if page["name"] in wanted:
-					return page["route"]
 		if not pages:
 			_page_not_found()
 		return pages[0]["route"]
@@ -275,6 +287,7 @@ class DraftPreview:
 				"title": self.change_request.title,
 				"url": f"/{APP_ROUTE}/spaces/{space.name}/change-requests/{self.change_request.name}",
 				"unpublished_route": None if page.get("is_published") else data["route"],
+				"changed_pages": len(self._changed_pages(self.tree)),
 			},
 		}
 

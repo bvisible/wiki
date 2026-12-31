@@ -394,26 +394,22 @@
  *    (includes/sidebar.html) and the fold are for people who want the width back.)
  * ============================================================ */
 
-.wiki-tree .wiki-item-content {
+/* //// Neoffice — from the 3.5.0 merge (2026-11-13, upstream's plain rows, 05e259e0) to 2026-12-31 these rules aimed at classes the tree had
+ * no more, and every title was cut again without a word: test_neoffice_stylesheet.py now refuses such a rule.
+ * contract `reader-menu-titles-wrap` of NEOFFICE_FORK_MARKERS.md. The row's own padding keeps one line centred in
+ * --wiki-row-height, on a phone too, where the row is a touch target. */
+.wiki-tree .wiki-row {
 	height: auto;
-	min-height: 1.75rem;
-	padding-top: 0.2rem;
-	padding-bottom: 0.2rem;
-	align-items: flex-start;
-}
-
-/* the mobile sheet's rows are touch targets: keep their height and centring */
-.wiki-tree .wiki-item-content.h-11 {
-	min-height: 2.75rem;
-	align-items: center;
-}
-
-.wiki-tree .wiki-title {
-	white-space: normal;
-	overflow: visible;
-	text-overflow: clip;
+	min-height: var(--wiki-row-height);
 	line-height: 1.35;
+	white-space: normal;
 	overflow-wrap: anywhere;
+}
+
+/* a folder's second line starts under its title, not under its arrow (1.25rem wide, in the first line) */
+.wiki-tree summary.wiki-row {
+	padding-inline-start: 1.75rem;
+	text-indent: -1.25rem;
 }
 
 /* Inset by 4px from the edge: the fold button's hover zone (.wiki-sidebar-toggle, fixed, z-40)
@@ -651,6 +647,37 @@ body.video-viewer-open {
 	white-space: nowrap;
 }
 
+/* What the draft changes, in the menu: the blue dot the editor puts on the same pages. A folder has one while it is closed. */
+.wiki-tree .wiki-row[data-neo-changed] {
+	position: relative;
+	padding-inline-end: 1.5rem;
+}
+
+.wiki-tree .wiki-row[data-neo-changed]::after,
+.neo-draft-preview-legend::before {
+	content: "";
+	width: 0.375rem;
+	height: 0.375rem;
+	border-radius: 50%;
+	background: var(--surface-blue-6);
+}
+
+.wiki-tree .wiki-row[data-neo-changed]::after {
+	position: absolute;
+	top: calc(var(--wiki-row-height) / 2 - 0.1875rem);
+	inset-inline-end: 0.625rem;
+}
+
+.wiki-tree details[open] > .wiki-row[data-neo-changed="inside"]::after {
+	display: none;
+}
+
+.neo-draft-preview-legend::before {
+	display: inline-block;
+	margin-inline-end: 0.375rem;
+	vertical-align: middle;
+}
+
 .neo-draft-preview a {
 	flex-shrink: 0;
 	padding: 0.375rem 0.75rem;
@@ -676,7 +703,7 @@ body.video-viewer-open {
 
 	/* the last pages of the menu scroll clear of the strip */
 	body:has(.neo-draft-preview) .wiki-sidebar nav {
-		padding-bottom: 11rem;
+		padding-bottom: 14rem;
 	}
 }
 

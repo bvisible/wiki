@@ -6,6 +6,9 @@
         <strong>{{ _("Preview") }}</strong>
         <bdi class="neo-draft-preview-title">{{ draft_preview.title }}</bdi>
         <span>{{ _("Clients do not see these changes yet.") }}</span>
+        {% if draft_preview.changed_pages %}
+        <span class="neo-draft-preview-legend" data-testid="draft-preview-legend">{{ _("A dot in the menu marks the pages of this draft: {0}").format(draft_preview.changed_pages) }}</span>
+        {% endif %}
         {% if draft_preview.unpublished_route %}
         <span x-show="$store.navigation.currentRoute === {{ draft_preview.unpublished_route | tojson | forceescape }}">{{ _("This page stays unpublished after the merge.") }}</span>
         {% endif %}

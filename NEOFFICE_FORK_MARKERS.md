@@ -412,6 +412,9 @@ the one the marks in the code give.
 | `wiki/frappe_wiki/doctype/wiki_change_request/draft_preview.py` | present | `wiki-preview` | draft-preview (778d98dc): The « Preview » button of the editor: a draft drawn by the reader itself, for who may edit it. Upstream has no way to see a page before it is published. Our v2 had one. |
 | `frontend/src/lib/draftPreview.js` | present | `export function draftPreviewUrl\(` | draft-preview: see above |
 | `wiki/templates/wiki/includes/draft_preview_bar.html` | present | `neo-draft-preview` | draft-preview: see above |
+| `wiki/templates/wiki/macros/sidebar_tree.html` | present | `data-neo-changed=` | draft-preview: see above; the dot on the pages of the draft, in the menu |
+| `wiki/public/css/neoffice-wiki.css` | present | `\.wiki-tree \.wiki-row \{` | reader-menu-titles-wrap (2cdc982a): A long title of the reader's menu goes on a second line. Upstream cuts it with an ellipsis, and the titles of the manual are sentences. The 3.5.0 merge renamed the rows and our rule drew nothing until 2026-12-31. |
+| `wiki/templates/wiki/macros/sidebar_tree.html` | present | `class="wiki-row` | reader-menu-titles-wrap: see above; the class our rule aims at |
 | `frontend/src/router.js` | present | `WikiPrettyPath` | pretty-addresses (v3): /wiki/<space>/<page> opens the right page of the app. Addresses given before v3 are in mails and in the help of the ERP. |
 | `frontend/src/composables/useSpaceSwitcher.js` | present | `export function useSpaceSwitcher\(` | space-switcher-in-editor (v3): The name of the space is a menu of the other spaces. Upstream only has an arrow back to the list. |
 | `frontend/src/components/SpaceTreePanel.vue` | present | `switcherOptions` | space-switcher-in-editor: see above |
