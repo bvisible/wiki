@@ -103,14 +103,25 @@ html[data-theme="light"] {
 	animation: none !important;
 }
 
-/* //// Neoffice — added: under 40rem, the row above a page keeps only the icon of our two buttons (PDF, Preview). Beside our menu,
-   //// the list of pages and an open drawer it can be 400px wide on a 1440px screen, which upstream's layout never is. A container
-   //// query and not a breakpoint: what is narrow is the row, not the window. */
+/* //// Neoffice — added: under 40rem, the row above a page keeps the icon of our two buttons (PDF, Preview) and a short « Submit »;
+   //// while a page is edited, its PDF waits for a wider row. Beside our menu, the list of pages and an open drawer the row can be
+   //// 400px wide on a 1440px screen, which upstream's layout never is. A container query and not a breakpoint: what is narrow is
+   //// the row, not the window. */
 .neo-page-head {
 	container: neo-page-head / inline-size;
 }
+/* //// Neoffice — the short « Submit », shown in a narrow row only. */
+.neo-page-head-short {
+	display: none;
+}
 @container neo-page-head (max-width: 40rem) {
-	.neo-page-head-label {
+	/* //// Neoffice — the labels, and the PDF while the page is edited. */
+	.neo-page-head-label,
+	.neo-page-head-extra {
 		display: none;
+	}
+	/* //// Neoffice — and the short word takes the place of the long one. */
+	.neo-page-head-short {
+		display: inline;
 	}
 }

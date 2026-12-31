@@ -2,8 +2,10 @@
 	<!-- One submit trigger, two placements: the sidebar mode strip and the
 	     editor header (spec 02, decision 2). The confirm dialog travels with
 	     the button so neither placement depends on the other being mounted. -->
+	<!-- //// Neoffice — aria-label added: the short word below must not become the button's name. -->
 	<Button
 		v-if="visible"
+		:aria-label="__('Submit for review')"
 		v-bind="$attrs"
 		:variant="variant"
 		:theme="theme"
@@ -13,7 +15,10 @@
 		:title="submitButtonTitle"
 		@click="showConfirmDialog = true"
 	>
-		{{ __('Submit for review') }}
+		<!-- //// Neoffice — the short word shows in a narrow page row only (index.css): in French the long one is 175px, and it left
+		     //// the screen beside an open drawer. With a context: « Submit » alone is ERPNext's « Valider » once the apps' words are merged. -->
+		<span class="neo-page-head-label">{{ __('Submit for review') }}</span>
+		<span class="neo-page-head-short">{{ __('Submit', null, 'change request') }}</span>
 	</Button>
 
 	<!-- Dialog's own title/message/icon/actions, not hand-rolled slots: the

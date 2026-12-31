@@ -149,7 +149,7 @@ const contextNav = computed(() => {
 			})),
 		},
 		...(pinnedItems.value.length
-			? [{ label: __('Pinned'), items: pinnedItems.value }]
+			? [{ label: __('Pinned spaces'), items: pinnedItems.value }]
 			: []),
 	];
 });

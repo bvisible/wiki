@@ -33,6 +33,7 @@
 					<Button
 						v-if="wikiDoc.doc?.route && !wikiDoc.doc?.is_group"
 						variant="ghost"
+						:class="{ 'neo-page-head-extra': spaceStore.isEditing }"
 						:aria-label="__('PDF')"
 						:title="__('PDF')"
 						@click="downloadPdf"

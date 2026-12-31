@@ -5141,7 +5141,7 @@ msgid "Search the wiki"
 msgstr ""
 
 #: frontend/src/components/NeoCockpitWikiSidebar.vue:152
-msgid "Pinned"
+msgid "Pinned spaces"
 msgstr ""
 
 #: frontend/src/components/WikiDocumentList.vue:11
@@ -5227,4 +5227,9 @@ msgstr ""
 
 #: frontend/src/components/PublishPagesDialog.vue:201
 msgid "{0} pages will be unpublished"
+msgstr ""
+
+#: frontend/src/components/SubmitForReviewButton.vue
+msgctxt "change request"
+msgid "Submit"
 msgstr ""
